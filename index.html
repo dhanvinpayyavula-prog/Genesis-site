@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GENESIS-SITE · Autonomous AI Construction Crew</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="scene" aria-label="3D construction site"></main>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div>
+        <h1>GENESIS-SITE</h1>
+        <p>Autonomous AI Construction Crew</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="btn-speed" type="button" aria-pressed="false">⏩ 2x Speed</button>
+      <button id="btn-quake" type="button">🌐 Earthquake Stress Test</button>
+      <button id="btn-supply" type="button">📦 Inject Supply Shortage</button>
+    </div>
+  </header>
+
+  <aside class="hud glass">
+    <section class="stats">
+      <div class="stat">
+        <label>Build progress</label><output id="out-progress">0%</output>
+        <div class="bar"><i id="bar-progress"></i></div>
+      </div>
+      <div class="stat">
+        <label>Structural stress</label><output id="out-stress">0%</output>
+        <div class="bar"><i id="bar-stress"></i></div>
+      </div>
+      <div class="stat">
+        <label>Steel in depot</label><output id="out-stock">0</output>
+        <div class="bar"><i id="bar-stock"></i></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Crew</h2>
+      <ul id="crew"></ul>
+    </section>
+
+    <section class="radio">
+      <h2><span class="live"></span>Site Radio Log</h2>
+      <ol id="log" aria-live="polite"></ol>
+    </section>
+  </aside>
+
+  <div id="alert" role="status"></div>
+  <div class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+
+  <div id="boot">
+    <p>Booting site systems…</p>
+    <small>Open this through a local server, for example <code>python3 -m http.server</code>, then visit <code>localhost:8000</code>. An internet connection is needed for Three.js.</small>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

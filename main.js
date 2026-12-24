@@ -959,13 +959,16 @@ function togglePerformance() {
 }
 
 function toggleMute() {
-  const muted = sound.toggle();
-  $('#btn-mute').textContent = muted ? '🔇' : '🔊';
-  $('#btn-mute').setAttribute('aria-pressed', muted);
+  const muted = sound.toggle ? sound.toggle() : false;
+  const btn = $('#btn-mute');
+  if (btn) {
+    btn.textContent = muted ? '🔇' : '🔊';
+    btn.setAttribute('aria-pressed', muted);
+  }
 }
 
 toolButtons.forEach((b) => b.addEventListener('click', () => useTool(b.dataset.tool)));
-$('#btn-mute').addEventListener('click', toggleMute);
+$('#btn-mute')?.addEventListener('click', toggleMute);
 addEventListener('keydown', (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
   const name = { 1: 'beacon', 2: 'ball', 3: 'quake', 4: 'drive', r: 'reinforce' }[e.key.toLowerCase()];

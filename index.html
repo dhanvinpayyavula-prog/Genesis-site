@@ -3,91 +3,113 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GENESIS-SITE · Build it. Smash it.</title>
+  <title>GENESIS-SITE · Construction Survival Campaign</title>
   <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
 body {
   overflow: hidden; background: #061326; color: #e6f3ff; user-select: none;
   font: 700 13px/1.3 ui-rounded, "Trebuchet MS", system-ui, sans-serif;
 }
 #scene { position: fixed; inset: 0; touch-action: none; }
 #scene canvas { display: block; }
-
-.top {
-  position: fixed; top: 12px; left: 14px; right: 14px; z-index: 2; pointer-events: none;
-  display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center;
-}
-h1 { font-size: 18px; letter-spacing: .24em; text-shadow: 0 0 14px #22e6ff; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; pointer-events: auto; }
-.chip, .hotbar button {
-  font: inherit; color: inherit; background: rgba(10, 30, 58, .7);
-  border: 2px solid rgba(120, 190, 255, .3); backdrop-filter: blur(10px);
-}
-.chip { border-radius: 10px; padding: 6px 12px; min-width: 44px; }
-.chip b { font-size: 15px; margin-left: 4px; }
-.chip i { display: block; width: 110px; height: 5px; margin-top: 3px; border-radius: 5px; background: #ffffff1c; overflow: hidden; }
-.chip s { display: block; height: 100%; width: 0; background: #22e6ff; }
-.chip.gold b { color: #ffd34d; }
-button.chip { cursor: pointer; font-size: 17px; }
-
-.hint {
-  position: fixed; z-index: 1; bottom: 118px; left: 50%; transform: translateX(-50%);
-  white-space: nowrap; font-weight: 400; color: #a9c6e8; pointer-events: none;
-  text-shadow: 0 1px 4px #000;
-}
-.hint b { color: #ffd60a; }
-
-.hotbar {
-  position: fixed; z-index: 2; bottom: 14px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 10px; align-items: flex-end;
-}
-.hotbar button {
-  position: relative; width: 108px; height: 92px; border-radius: 16px; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-  box-shadow: 0 6px 0 rgba(0, 0, 0, .45); transition: transform .1s, box-shadow .1s, border-color .15s;
-}
-.hotbar button.small { width: 82px; height: 74px; }
-.hotbar span { font-size: 30px; line-height: 1; }
-.hotbar kbd { position: absolute; top: 5px; left: 8px; font-size: 10px; color: #8fb0d8; }
-.hotbar button:hover { transform: translateY(-5px); border-color: #22e6ff; }
-.hotbar button:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0, 0, 0, .45); }
-.hotbar button.active { border-color: #ffd60a; box-shadow: 0 6px 0 #7a6400, 0 0 22px #ffd60a88; }
-.hotbar button:disabled { opacity: .4; cursor: wait; }
+button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-.tag { font-size: 10px; letter-spacing: .08em; color: var(--c); text-shadow: 0 0 6px #000, 0 0 8px var(--c); pointer-events: none; }
+.chip, .resources, .hotbar button {
+  background: rgba(8, 24, 48, .76); border: 2px solid rgba(120, 190, 255, .28); backdrop-filter: blur(10px);
+}
+.top {
+  position: fixed; z-index: 2; top: 10px; left: 10px; right: 10px;
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: stretch;
+}
+.chip { border-radius: 10px; padding: 5px 12px; min-width: 46px; }
+.chip small { display: block; font-size: 9px; letter-spacing: .12em; color: #8fb0d8; }
+.chip b { font-size: 16px; font-variant-numeric: tabular-nums; }
+.chip i, .smelt i { display: block; width: 90px; height: 5px; margin-top: 2px; border-radius: 5px; background: #ffffff1c; overflow: hidden; }
+s { display: block; height: 100%; width: 0; background: #22e6ff; }
+#btn-split[aria-pressed="true"] { border-color: #ffd60a; color: #ffd60a; }
+.chip b.low { color: #ff5a6a; }
+
+.resources { position: fixed; z-index: 2; left: 10px; top: 76px; width: 158px; padding: 10px 12px; border-radius: 14px; }
+.resources h2 { font-size: 9px; letter-spacing: .14em; color: #8fb0d8; margin: 2px 0 4px; }
+.resources p { display: flex; gap: 7px; margin-bottom: 2px; }
+.resources p span { color: var(--c); }
+.resources p b { margin-left: auto; }
+.smelt { margin-top: 8px; font-size: 11px; }
+.smelt i { width: 100%; }
+.smelt s { background: #ff9d2e; }
+
+.hint {
+  position: fixed; z-index: 1; bottom: 114px; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-weight: 400; color: #b5d0ee; pointer-events: none; text-shadow: 0 1px 4px #000;
+}
+.hint b { color: #ffd60a; }
+.hotbar { position: fixed; z-index: 2; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; }
+.hotbar button {
+  position: relative; overflow: hidden; width: 118px; height: 90px; border-radius: 16px; border-color: var(--c);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  box-shadow: 0 0 14px -4px var(--c);
+}
+.hotbar button:hover { background: rgba(30, 62, 108, .9); }
+.hotbar button:disabled { cursor: wait; box-shadow: none; }
+.hotbar span { font-size: 28px; line-height: 1; }
+.hotbar kbd { position: absolute; top: 5px; left: 8px; color: var(--c); }
+.hotbar em {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(0, 0, 0, .66); font-style: normal;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+}
+
+.tag { font-size: 10px; letter-spacing: .08em; color: var(--c); text-shadow: 0 0 4px #000, 0 0 8px #000; pointer-events: none; white-space: nowrap; }
+.tag.zone { padding: 2px 7px; border-radius: 6px; background: rgba(3, 12, 26, .72); }
 .bubble-anchor { pointer-events: none; }
 .bubble {
-  position: relative; bottom: 24px; padding: 6px 11px; border-radius: 14px; white-space: nowrap;
-  font-size: 14px; color: #06121f; background: #fff; border: 3px solid var(--c);
-  box-shadow: 0 4px 14px #0008; opacity: 0; transform: scale(.4); transition: .18s cubic-bezier(.2, 2, .5, 1);
-}
-.bubble::after {
-  content: ""; position: absolute; top: 100%; left: 50%; margin-left: -6px;
-  border: 6px solid transparent; border-top-color: var(--c);
+  position: relative; bottom: 22px; padding: 5px 10px; border-radius: 13px; white-space: nowrap;
+  color: #06121f; background: #fff; border: 3px solid var(--c); opacity: 0; transform: scale(.4); transition: .18s;
 }
 .bubble.show { opacity: 1; transform: scale(1); }
 
 #banner {
-  position: fixed; z-index: 3; top: 18%; left: 50%; transform: translate(-50%, 0) scale(.6);
-  font-size: clamp(22px, 5vw, 46px); white-space: nowrap; letter-spacing: .06em; opacity: 0; pointer-events: none;
-  text-shadow: 0 0 20px currentColor, 0 3px 0 #000; transition: .2s cubic-bezier(.2, 2, .5, 1);
+  position: fixed; z-index: 3; top: 17%; left: 50%; width: 96%; text-align: center; transform: translate(-50%, 0) scale(.7);
+  font-size: clamp(20px, 3.6vw, 40px); letter-spacing: .05em; opacity: 0; pointer-events: none;
+  text-shadow: 0 0 20px currentColor, 0 3px 0 #000; transition: .2s;
 }
 #banner.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
 
-#boot {
-  position: fixed; inset: 0; z-index: 10; background: #061326;
-  display: grid; place-content: center; text-align: center; gap: 8px; padding: 24px;
+.screen {
+  position: fixed; z-index: 6; inset: 0; display: grid; place-items: center; overflow: auto; padding: 14px;
+  background: rgba(2, 8, 18, .7); backdrop-filter: blur(5px);
 }
+.panel {
+  width: min(720px, 100%); text-align: center; padding: 22px; border-radius: 20px;
+  background: rgba(8, 24, 48, .93); border: 2px solid #22e6ff66; box-shadow: 0 0 50px #22e6ff33;
+}
+.panel h1 { font-size: clamp(24px, 5vw, 40px); letter-spacing: .12em; text-shadow: 0 0 18px #22e6ff; }
+#screen-text { margin: 8px 0 14px; font-weight: 400; color: #b5d0ee; }
+#screen-rank { font-size: 80px; line-height: 1; color: #ffd60a; text-shadow: 0 0 26px #ffb000; margin-bottom: 12px; }
+#levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 8px; }
+#levels button, #screen-actions button {
+  padding: 11px 8px; border-radius: 12px; border: 2px solid #5fb6ff66; background: #12355e;
+}
+#levels button small { display: block; font-weight: 400; color: #a9c6e8; margin-top: 4px; }
+#levels button:hover:not(:disabled), #screen-actions button:hover { border-color: #ffd60a; }
+#levels button:disabled { opacity: .4; cursor: not-allowed; }
+#screen-actions { display: flex; gap: 10px; justify-content: center; }
+#screen-actions button { min-width: 150px; }
+#howto { list-style: none; margin-top: 14px; font-weight: 400; font-size: 12px; color: #8fb0d8; }
+
+#boot { position: fixed; inset: 0; z-index: 10; background: #061326; display: grid; place-content: center; text-align: center; gap: 8px; padding: 24px; }
 #boot small { font-weight: 400; color: #7f9bbd; }
 #boot.done { display: none; }
 
-@media (max-width: 640px) {
-  .hotbar { gap: 5px; width: calc(100% - 12px); }
-  .hotbar button, .hotbar button.small { flex: 1; width: auto; height: 74px; font-size: 10px; }
-  .hotbar span { font-size: 24px; }
-  .hint { white-space: normal; width: 94%; text-align: center; bottom: 98px; font-size: 11px; }
-  .chip i { width: 60px; }
+@media (max-width: 760px) {
+  .chip { padding: 3px 7px; }
+  .chip b { font-size: 13px; }
+  .chip i { width: 42px; }
+  .resources { top: auto; bottom: 96px; width: 128px; font-size: 11px; padding: 6px 8px; }
+  .hint { display: none; }
+  .hotbar { width: calc(100% - 12px); gap: 5px; }
+  .hotbar button { flex: 1; width: auto; height: 76px; font-size: 10px; }
 }
 </style>
   <script type="importmap">
@@ -103,29 +125,59 @@ button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
   <main id="scene" aria-label="3D construction site"></main>
 
   <header class="top">
-    <h1>GENESIS-SITE</h1>
-    <div class="chips">
-      <div class="chip">BUILD <b id="out-build">0%</b><i><s id="bar-build"></s></i></div>
-      <div class="chip">STRESS <b id="out-stress">0%</b><i><s id="bar-stress"></s></i></div>
-      <div class="chip gold">TITANIUM <b id="out-gold">0</b></div>
-      <button id="btn-mute" class="chip" type="button" aria-pressed="false">🔊</button>
-    </div>
+    <div class="chip"><small id="out-level">GENESIS-SITE</small><b id="out-floor">—</b></div>
+    <div class="chip"><small>TIME</small><b id="out-time">0:00</b></div>
+    <div class="chip"><small>CASH</small><b id="out-cash">$0</b></div>
+    <div class="chip"><small>BUILD</small><b id="out-build">0%</b><i><s id="bar-build"></s></i></div>
+    <div class="chip"><small>STRESS</small><b id="out-stress">0%</b><i><s id="bar-stress"></s></i></div>
+    <button id="btn-split" class="chip" type="button" aria-pressed="false">CREW: AUTO</button>
+    <button id="btn-mute" class="chip" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+    <button id="btn-menu" class="chip" type="button" aria-label="Level select">☰</button>
   </header>
 
-  <p class="hint">Click <b>ground</b> to rally · Click <b>steel</b> to smash · <b>Shift-click</b> for gold · Drag to orbit</p>
-  <div id="banner" role="status"></div>
+  <aside class="resources">
+    <h2>ORE</h2>
+    <p><span style="--c:#ff9a5c">⬢</span>Iron <b id="out-iron">0</b></p>
+    <p><span style="--c:#ffd34d">⬢</span>Titanium <b id="out-ti">0</b></p>
+    <p><span style="--c:#c77dff">◆</span>Crystals <b id="out-crystal">0</b></p>
+    <h2>ALLOY GIRDERS</h2>
+    <p><span style="--c:#9fb0c8">▰</span>Steel <b id="out-steel">0</b></p>
+    <p><span style="--c:#ffc933">▰</span>Titanium <b id="out-rtitanium">0</b></p>
+    <p><span style="--c:#4fe3ff">▰</span>Nano <b id="out-nano">0</b></p>
+    <div class="smelt"><small id="out-smelt">Refinery idle</small><i><s id="bar-smelt"></s></i></div>
+  </aside>
 
-  <nav class="hotbar" aria-label="Tools">
-    <button type="button" data-tool="beacon" class="active"><kbd>1</kbd><span>📍</span>Beacon</button>
-    <button type="button" data-tool="ball"><kbd>2</kbd><span>⚫</span>Wrecking Ball</button>
-    <button type="button" data-tool="quake"><kbd>3</kbd><span>🌋</span>Mag-8 Quake</button>
-    <button type="button" data-tool="drive" aria-pressed="false"><kbd>4</kbd><span>⚡</span>Overdrive</button>
-    <button type="button" data-tool="reinforce" class="small"><kbd>R</kbd><span>🛡️</span>Reinforce</button>
+  <div id="banner" role="status"></div>
+  <p class="hint">Click <b>ore</b> to prioritise · <b>Refinery</b> to overclock · <b>red drones</b> to zap · <b>crates</b> to loot</p>
+
+  <nav class="hotbar" aria-label="Crew ultimates">
+    <button type="button" data-ult="q" style="--c:#22e6ff"><kbd>Q</kbd><span>📐</span>Holo-Scaffold<em></em></button>
+    <button type="button" data-ult="w" style="--c:#ffd60a"><kbd>W</kbd><span>📣</span>Overtime Rally<em></em></button>
+    <button type="button" data-ult="e" style="--c:#ff7a1a"><kbd>E</kbd><span>🔥</span>Alloy Coat<em></em></button>
+    <button type="button" data-ult="r" style="--c:#ff3df0"><kbd>R</kbd><span>🛡️</span>Stasis Shield<em></em></button>
   </nav>
+
+  <section id="screen" class="screen" hidden>
+    <div class="panel">
+      <h1 id="screen-title">GENESIS-SITE</h1>
+      <p id="screen-text"></p>
+      <div id="screen-rank" hidden></div>
+      <div id="levels"></div>
+      <div id="screen-actions"></div>
+      <ul id="howto">
+        <li>Your crew mines, smelts and welds on its own. You direct and defend.</li>
+        <li>Floors 1–2 use Steel, 3–4 Titanium, 5+ Nano-Alloy.</li>
+        <li>Before the final inspection, protect plain steel with E or R.</li>
+        <li>Fire ultimates with Q W E R. Drag to orbit, scroll to zoom.</li>
+        <li>T splits the crew: two mine, two build.</li>
+        <li>M mutes. P switches performance mode.</li>
+      </ul>
+    </div>
+  </section>
 
   <div id="boot">Booting site…<small>Run through a local server or GitHub Pages. Needs internet for Three.js.</small></div>
   <script type="module">
-// GENESIS-SITE · click, smash, rebuild
+// GENESIS-SITE · five-level construction survival campaign
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
@@ -243,20 +295,198 @@ const sound = {
 // Browsers only allow audio after a user gesture.
 addEventListener('pointerdown', unlock, { capture: true });
 addEventListener('keydown', unlock, { capture: true });
+const MODELS = (() => {
+// Four procedural crew models. Each returns { body, animate(t, dt, ctx) }.
+
+const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, metalness: 0.8, roughness: 0.28, ...extra });
+const neon = (color, power = 1.8, extra = {}) =>
+  new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power), ...extra });
+const holo = (color, opacity) => neon(color, 2, {
+  transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+});
+
+function add(parent, geometry, material, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(geometry, material);
+  m.position.set(x, y, z);
+  m.castShadow = true;
+  parent.add(m);
+  return m;
+}
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const cyl = (a, b, h, n = 20) => new THREE.CylinderGeometry(a, b, h, n);
+const ring = (r, t, arc = Math.PI * 2) => new THREE.TorusGeometry(r, t, 10, 40, arc);
+
+// ARCHITECT: white twin-wing drone with a holographic projector ring.
+function architect() {
+  const body = new THREE.Group();
+  const white = std('#eef4ff', { metalness: 0.5, roughness: 0.18 });
+  const cyan = neon('#22e6ff');
+  add(body, new THREE.SphereGeometry(0.34, 28, 18), white).scale.set(0.85, 0.7, 1.6);
+  add(body, ring(0.3, 0.03, Math.PI), cyan, 0, 0.03, 0.22).rotation.x = Math.PI / 2;
+  const wings = [-1, 1].map((s) => {
+    const wing = new THREE.Group();
+    add(wing, box(0.95, 0.05, 0.36), white, s * 0.62, 0, -0.05).rotation.y = s * 0.35;
+    add(wing, box(0.95, 0.02, 0.05), cyan, s * 0.62, 0.04, 0.13).rotation.y = s * 0.35;
+    add(wing, box(0.07, 0.34, 0.24), white, s * 1.08, 0.1, -0.22);
+    body.add(wing);
+    return wing;
+  });
+  const projector = add(body, ring(0.75, 0.025), cyan, 0, -0.42, 0);
+  projector.rotation.x = Math.PI / 2;
+  add(body, new THREE.ConeGeometry(0.72, 0.5, 32, 1, true), holo('#22e6ff', 0.14), 0, -0.45, 0);
+  return {
+    body,
+    animate(t) {
+      wings.forEach((w, i) => { w.rotation.z = Math.sin(t * 3) * 0.12 * (i ? 1 : -1); });
+      projector.scale.setScalar(1 + Math.sin(t * 4) * 0.08);
+    },
+  };
+}
+
+// FOREMAN: wide yellow treaded rover with an amber beacon and twin claws.
+function foreman() {
+  const body = new THREE.Group();
+  const yellow = std('#f5b800', { metalness: 0.55, roughness: 0.35 });
+  const dark = std('#1d2430', { roughness: 0.5 });
+  const wheels = [];
+  for (const s of [-1, 1]) {
+    add(body, box(0.34, 0.36, 1.35), dark, s * 0.68, -0.25, 0);
+    for (const z of [-0.5, 0, 0.5]) {
+      const wheel = add(body, cyl(0.17, 0.17, 0.4, 8), std('#596579'), s * 0.69, -0.28, z);
+      wheel.rotation.z = Math.PI / 2;
+      wheels.push(wheel);
+    }
+  }
+  add(body, box(1.05, 0.38, 1.05), yellow, 0, 0.02, 0);
+  add(body, box(0.62, 0.34, 0.55), yellow, 0, 0.36, -0.12);
+  add(body, box(0.5, 0.13, 0.05), neon('#ffd60a', 1.6), 0, 0.38, 0.18);
+  const claws = [-1, 1].map((s) => {
+    const arm = new THREE.Group();
+    arm.position.set(s * 0.45, 0.14, 0.45);
+    add(arm, box(0.13, 0.13, 0.55), dark, 0, 0, 0.22);
+    for (const f of [-1, 1]) add(arm, box(0.05, 0.09, 0.26), yellow, f * 0.1, 0, 0.6).rotation.y = -f * 0.3;
+    body.add(arm);
+    return arm;
+  });
+  add(body, cyl(0.1, 0.13, 0.08), dark, 0, 0.57, -0.2);
+  const lamp = new THREE.Group();
+  lamp.position.set(0, 0.68, -0.2);
+  add(lamp, new THREE.SphereGeometry(0.11, 14, 10), neon('#ff9d00', 2.6));
+  for (const s of [-1, 1]) add(lamp, new THREE.ConeGeometry(0.2, 0.8, 16, 1, true), holo('#ffae00', 0.18), s * 0.45, 0, 0).rotation.z = s * Math.PI / 2;
+  body.add(lamp);
+  return {
+    body,
+    animate(t, dt, { moving, working }) {
+      lamp.rotation.y += dt * 7;
+      if (moving) wheels.forEach((w) => { w.rotation.x += dt * 12; });
+      claws.forEach((c, i) => { c.rotation.x = working ? Math.sin(t * 16 + i * 3) * 0.35 : 0; });
+    },
+  };
+}
+
+// BUILDER: orange spider-walker with four jointed legs and a plasma torch.
+function builder() {
+  const body = new THREE.Group();
+  const orange = std('#ff7a1a', { metalness: 0.6 });
+  const dark = std('#222a37');
+  add(body, new THREE.DodecahedronGeometry(0.38), orange, 0, 0.12, 0).scale.set(1, 0.75, 1.15);
+  add(body, new THREE.SphereGeometry(0.1, 12, 8), neon('#ffb070', 2.2), 0, 0.2, 0.42);
+  const legs = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([sx, sz]) => {
+    const leg = new THREE.Group();
+    leg.position.set(sx * 0.24, 0.08, sz * 0.24);
+    leg.rotation.y = Math.atan2(sx, sz);
+    add(leg, box(0.1, 0.1, 0.62), dark, 0, 0.17, 0.27).rotation.x = -0.6;
+    add(leg, new THREE.SphereGeometry(0.09, 10, 8), orange, 0, 0.34, 0.54);
+    add(leg, cyl(0.06, 0.02, 0.85, 8), orange, 0, -0.06, 0.67).rotation.x = -0.3;
+    body.add(leg);
+    return leg;
+  });
+  const torch = new THREE.Group();
+  torch.position.set(0, 0.38, 0.12);
+  add(torch, box(0.09, 0.09, 0.55), dark, 0, 0.08, 0.24);
+  add(torch, cyl(0.06, 0.1, 0.2), orange, 0, 0.08, 0.56).rotation.x = Math.PI / 2;
+  const flame = add(torch, new THREE.ConeGeometry(0.08, 0.4, 12), holo('#66c8ff', 0.9), 0, 0.08, 0.86);
+  flame.rotation.x = Math.PI / 2;
+  body.add(torch);
+  return {
+    body,
+    animate(t, dt, { moving, working }) {
+      legs.forEach((leg, i) => { leg.position.y = 0.08 + (moving ? Math.max(0, Math.sin(t * 16 + (i % 3 ? Math.PI : 0))) * 0.16 : 0); });
+      flame.visible = working;
+      flame.scale.y = 0.7 + Math.random() * 0.8;
+      torch.rotation.x = working ? 0.25 + Math.sin(t * 20) * 0.1 : -0.15;
+    },
+  };
+}
+
+// INSPECTOR: tall magenta gyro-sphere with an orbiting scanner ring.
+function inspector() {
+  const body = new THREE.Group();
+  const chrome = std('#c9d4e6', { metalness: 0.95, roughness: 0.15 });
+  const magenta = neon('#ff3df0', 2.2);
+  add(body, new THREE.SphereGeometry(0.34, 28, 20), std('#7a1f73'), 0, 0.3, 0);
+  add(body, new THREE.SphereGeometry(0.13, 16, 12), magenta, 0, 0.34, 0.29);
+  add(body, cyl(0.06, 0.16, 0.6), chrome, 0, -0.2, 0);
+  add(body, new THREE.OctahedronGeometry(0.17), magenta, 0, -0.62, 0);
+  add(body, cyl(0.02, 0.02, 0.5, 6), chrome, 0, 0.82, 0);
+  add(body, new THREE.SphereGeometry(0.06, 10, 8), magenta, 0, 1.08, 0);
+  const gyroA = add(body, ring(0.52, 0.03), chrome, 0, 0.3, 0);
+  const gyroB = add(body, ring(0.63, 0.022), chrome, 0, 0.3, 0);
+  const scanner = new THREE.Group();
+  scanner.position.y = 0.3;
+  add(scanner, ring(0.82, 0.014), magenta).rotation.x = Math.PI / 2;
+  add(scanner, box(0.16, 0.12, 0.12), magenta, 0.82, 0, 0);
+  body.add(scanner);
+  return {
+    body,
+    animate(t, dt) {
+      gyroA.rotation.x += dt * 2.2;
+      gyroB.rotation.y += dt * 1.6;
+      scanner.rotation.y += dt * 3;
+      scanner.position.y = 0.3 + Math.sin(t * 2) * 0.35;
+    },
+  };
+}
+
+return { ARCHITECT: architect, FOREMAN: foreman, BUILDER: builder, INSPECTOR: inspector };
+})();
 
 /* ───────────────────────── Config ───────────────────────── */
-const DEPOT = new THREE.Vector3(-11, 0, 5);
+const DEPOT = new THREE.Vector3(-10, 0, 3);      // refined girders wait here
+const REFINERY = new THREE.Vector3(-13, 0, -6);
 const SITE = new THREE.Vector3(1, 0, 0);
-const FLOORS = 8;
+const MAX_FLOORS = 10;
 const FLOOR_H = 1.7;
 const WELD_TIME = 0.8;
-const QUAKE_TIME = 5;
 
 const ROLES = [
-  { id: 'ARCHITECT', color: '#22e6ff', speed: 9 },
-  { id: 'FOREMAN', color: '#ffd60a', speed: 10 },
-  { id: 'BUILDER-01', color: '#ff7a1a', speed: 11.5 },
-  { id: 'INSPECTOR', color: '#ff3df0', speed: 8.5 },
+  { id: 'ARCHITECT', model: 'ARCHITECT', color: '#22e6ff', speed: 11, ground: 2.2, ult: 'q' },
+  { id: 'FOREMAN', model: 'FOREMAN', color: '#ffd60a', speed: 10, ground: 0.6, ult: 'w' },
+  { id: 'BUILDER', model: 'BUILDER', color: '#ff7a1a', speed: 12, ground: 0.8, ult: 'e' },
+  { id: 'INSPECTOR', model: 'INSPECTOR', color: '#ff3df0', speed: 10, ground: 1.6, ult: 'r' },
+];
+
+// Tier 0 Steel, 1 Titanium, 2 Nano-Alloy. Each smelt yields two girders.
+const TIERS = [
+  { name: 'Steel', color: '#566275', glow: '#7fb4ff', hp: 1, time: 1.5, cost: { iron: 1 }, price: 20 },
+  { name: 'Titanium', color: '#c99a2e', glow: '#ff9d00', hp: 3, time: 3, cost: { ti: 2 }, price: 45 },
+  { name: 'Nano-Alloy', color: '#8fe9ff', glow: '#19c8ff', hp: 5, time: 4.5, cost: { ti: 2, crystal: 1 }, price: 90 },
+];
+const tierOfFloor = (f) => (f < 2 ? 0 : f < 4 ? 1 : 2);
+
+const ORES = {
+  iron: { name: 'IRON VEIN', color: '#ff8a4c', mine: 1.1, load: 2 },
+  ti: { name: 'TITANIUM', color: '#ffd34d', mine: 2, load: 2 },
+  crystal: { name: 'QUANTUM CRYSTAL', color: '#c77dff', mine: 2.6, load: 1 },
+};
+
+// Threat values are seconds between events (0 = never).
+const LEVELS = [
+  { name: 'Harbor Tower', floors: 4, time: 95, cash: 1000, spread: 0.9, saboteur: 32, wind: 0, quake: 0, inspect: 1, sky: '#0b1a30' },
+  { name: 'Wind Tunnel Spire', floors: 6, time: 140, cash: 2000, spread: 0.96, saboteur: 34, wind: 36, quake: 0, inspect: 2, sky: '#0d2a33' },
+  { name: 'Saboteur Alley', floors: 7, time: 150, cash: 2400, spread: 1.02, saboteur: 14, wind: 62, quake: 0, inspect: 2, sky: '#22101c' },
+  { name: 'Magma Faultline', floors: 8, time: 180, cash: 3000, spread: 1.08, saboteur: 26, wind: 0, quake: 30, inspect: 3, sky: '#2a1208' },
+  { name: 'Genesis Citadel', floors: 10, time: 225, cash: 4100, spread: 1.14, saboteur: 20, wind: 46, quake: 40, inspect: 4, sky: '#150f33' },
 ];
 
 /* ───────────────────────── Helpers ───────────────────────── */
@@ -339,14 +569,14 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture
 pmrem.dispose();
 
 const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 300);
-camera.position.set(17, 17, 32);
+camera.position.set(17, 24, 40);
 
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(-1.5, 7, 0);
+controls.target.set(-3, 5, 0);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI * 0.48;
 controls.minDistance = 10;
-controls.maxDistance = 80;
+controls.maxDistance = 95;
 
 // Multisampled HDR target keeps edges smooth through the post-processing chain.
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
@@ -473,7 +703,7 @@ function zone(center, w, d, color, name) {
   label.position.set(center.x, 0.3, center.z + d / 2);
   scene.add(fill, border, label);
 }
-zone(DEPOT, 8, 8, '#ffd60a', 'STEEL SUPPLY DEPOT');
+zone(DEPOT, 8, 8, '#ffd60a', 'ALLOY DEPOT');
 zone(SITE, 10, 10, '#22e6ff', 'BUILD FOUNDATION');
 mesh(new THREE.BoxGeometry(7.4, 0.4, 7.4), std('#222c3d', { metalness: 0.7, roughness: 0.35, envMapIntensity: 0.5 }), { x: SITE.x, y: 0.2, z: SITE.z, parent: scene });
 for (const side of [-1, 1]) {
@@ -495,18 +725,11 @@ function iBeam(length, material) {
 
 const rawSteel = std('#c2703d', { metalness: 0.7, roughness: 0.4 });
 const depotStack = Array.from({ length: 24 }, (_, i) => {
-  const beam = iBeam(3.6, rawSteel);
-  beam.position.set(DEPOT.x - 1, 0.2 + Math.floor(i / 6) * 0.34, DEPOT.z - 2.4 + (i % 6) * 0.55);
+  const beam = iBeam(3, rawSteel);
+  beam.position.set(DEPOT.x, 0.2 + Math.floor(i / 6) * 0.34, DEPOT.z - 2.4 + (i % 6) * 0.55);
   scene.add(beam);
   return beam;
 });
-
-// Gantry crane frame over the depot
-const craneMat = std('#e0b400');
-for (const dx of [-3.4, 1.8]) {
-  mesh(new THREE.BoxGeometry(0.22, 3.6, 0.22), craneMat, { x: DEPOT.x + dx, y: 1.8, z: DEPOT.z - 3.4, parent: scene });
-}
-mesh(new THREE.BoxGeometry(5.6, 0.3, 0.3), craneMat, { x: DEPOT.x - 0.8, y: 3.6, z: DEPOT.z - 3.4, parent: scene });
 
 /* ───────────────────────── Blueprint & girders ───────────────────────── */
 const tower = new THREE.Group();
@@ -521,7 +744,7 @@ const members = [];
 const hitMat = new THREE.MeshBasicMaterial({ visible: false });
 
 const braceMat = std('#8794a8', { metalness: 0.85, roughness: 0.25 });
-const floorGlass = Array.from({ length: FLOORS }, () => new THREE.MeshPhysicalMaterial({
+const floorGlass = Array.from({ length: MAX_FLOORS }, () => new THREE.MeshPhysicalMaterial({
   color: '#35698f', metalness: 0, roughness: 0.1, transmission: 0.6, thickness: 0.15, ior: 1.45,
   emissive: '#ffad55', emissiveIntensity: 0.05, envMapIntensity: 0.35, specularIntensity: 0.6,
 }));
@@ -577,7 +800,7 @@ function addMember(floor, type, size, position) {
   const hit = new THREE.Mesh(new THREE.BoxGeometry(...size.map((s) => Math.max(s, 0.65))), hitMat);
   hit.position.copy(position);
   tower.add(ghost, solid, hit);
-  const member = { index: members.length, floor, type, ghost, solid, hit, size, built: false, gold: false, owner: null };
+  const member = { index: members.length, floor, type, ghost, solid, hit, size, built: false, tier: tierOfFloor(floor), hp: 1, owner: null };
   hit.userData.member = member;
   member.mat = mat;
   if (type === 'beam') addFacade(member, position);
@@ -585,8 +808,9 @@ function addMember(floor, type, size, position) {
 }
 
 // Tapering skyscraper: per floor, 4 columns then 4 beams.
-for (let f = 0; f < FLOORS; f++) {
-  const half = f < 4 ? 2.6 : f < 6 ? 2.0 : 1.4;
+const halfOf = (f) => (f < 4 ? 2.6 : f < 7 ? 2.0 : 1.4);
+for (let f = 0; f < MAX_FLOORS; f++) {
+  const half = halfOf(f);
   const base = f * FLOOR_H;
   for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
     addMember(f, 'column', [0.3, FLOOR_H, 0.3], new THREE.Vector3(x * half, base + FLOOR_H / 2, z * half));
@@ -598,14 +822,14 @@ for (let f = 0; f < FLOORS; f++) {
   }
 }
 // Warm interior light panels, one per floor, switched on when the floor is complete.
-const interiors = Array.from({ length: FLOORS }, (_, f) => {
-  const half = f < 4 ? 2.6 : f < 6 ? 2.0 : 1.4;
+const interiors = Array.from({ length: MAX_FLOORS }, (_, f) => {
+  const half = halfOf(f);
   const panel = mesh(new THREE.BoxGeometry(half * 1.1, 0.04, half * 1.1), neon('#ffb861', 1.3), { y: (f + 1) * FLOOR_H - 0.2, cast: false, parent: tower });
   panel.visible = false;
   return panel;
 });
 const spire = mesh(new THREE.CylinderGeometry(0.03, 0.14, 3, 8), std('#22e6ff', { emissive: '#22e6ff', emissiveIntensity: 2 }), {
-  y: FLOORS * FLOOR_H + 1.5, parent: tower,
+  y: 1.5, parent: tower,
 });
 spire.visible = false;
 
@@ -645,28 +869,70 @@ function updateSparks(dt) {
   sparkGeo.attributes.position.needsUpdate = true;
 }
 
-/* ───────────────────────── State & HUD ───────────────────────── */
-const sim = { clock: 0, quake: 0, nextBreak: 0, drive: false, stress: 5, chatter: 1.2, shake: 0, complete: false, tool: 'beacon' };
+/* ───────────────────────── Game state ───────────────────────── */
+const sim = { clock: 0, mode: 'menu', level: 0, shake: 0 };
+let cfg = LEVELS[0];
+let game;
+
+function freshGame() {
+  return {
+    time: cfg.time, cash: cfg.cash, ore: { iron: 4, ti: 0, crystal: 0 }, girders: [4, 0, 0],
+    smelt: null, overclock: 0, overclockWait: 0, stun: 0, priority: null,
+    cooldown: { q: 0, w: 0, e: 0, r: 0 }, rally: 0, scaffold: 0, shield: false,
+    stress: 5, peak: 0, inspect: 0, struck: false, event: null,
+    next: { saboteur: cfg.saboteur, wind: cfg.wind, quake: cfg.quake * 1.5, crate: 12 },
+  };
+}
+game = freshGame();
 
 const banner = $('#banner');
 let bannerTimer;
-function announce(text, color = '#ffd60a') {
+function announce(text, color = '#ffd60a', ms = 1500) {
   banner.textContent = text;
   banner.style.color = color;
   banner.classList.add('show');
   clearTimeout(bannerTimer);
-  bannerTimer = setTimeout(() => banner.classList.remove('show'), 1300);
+  bannerTimer = setTimeout(() => banner.classList.remove('show'), ms);
 }
 
 /* ───────────────────────── Blocks ───────────────────────── */
 const debris = [];
 const cubeGeo = new THREE.BoxGeometry(0.26, 0.26, 0.26);
-const cubeSteel = std('#c4d8f2', { emissive: '#ff5a1f', emissiveIntensity: 0.5 });
+const cubeMats = TIERS.map((t) => std(t.color, { emissive: t.glow, emissiveIntensity: 0.6 }));
 const shardMat = std('#bfe6ff', { metalness: 0.9, roughness: 0.1, emissive: '#4fbfff', emissiveIntensity: 0.6 });
-const cubeGold = std('#ffc933', { emissive: '#ffae00', emissiveIntensity: 0.9, metalness: 0.7 });
+
+const inLevel = (m) => m.floor < cfg.floors;
+const levelMembers = () => members.filter(inLevel);
+const worldPos = (m) => m.solid.position.clone().add(tower.position);
+const builtMembers = () => members.filter((m) => m.built);
+const restGlow = (m) => (m.hp < TIERS[m.tier].hp ? 0.7 : m.tier === 0 ? 0.06 : 0.3);
+
+function paint(m, heat = 0) {
+  const tier = TIERS[m.tier];
+  m.mat.color.set(tier.color);
+  m.mat.metalness = m.tier ? 1 : 0.85;
+  m.mat.emissive.set(m.hp < tier.hp ? '#ff2a2a' : tier.glow);
+  m.mat.emissiveIntensity = Math.max(heat, restGlow(m));
+}
+
+function setTier(m, tier) {
+  m.tier = tier;
+  m.hp = TIERS[tier].hp;
+  paint(m, 2.4);
+}
+
+function setBuilt(m, built) {
+  m.built = built;
+  m.owner = null;
+  m.solid.visible = built;
+  m.solid.scale.setScalar(1);
+  m.ghost.visible = !built && inLevel(m);
+  if (built) { m.hp = TIERS[m.tier].hp; paint(m, 2.4); }
+  else m.tier = tierOfFloor(m.floor);
+}
 
 function updateArchitecture(dt) {
-  for (let f = 0; f < FLOORS; f++) {
+  for (let f = 0; f < MAX_FLOORS; f++) {
     const floor = members.slice(f * 8, f * 8 + 8);
     const done = floor.every((m) => m.built);
     interiors[f].visible = done;
@@ -680,89 +946,76 @@ function updateArchitecture(dt) {
   }
 }
 
-const worldPos = (m) => m.solid.position.clone().add(tower.position);
-const builtMembers = () => members.filter((m) => m.built);
-
-function paintBlock(m, gold) {
-  m.gold = gold;
-  const mat = m.mat;
-  mat.color.set(gold ? '#ffc933' : '#566275');
-  mat.metalness = gold ? 1 : 0.85;
-  mat.emissive.set(gold ? '#ff9d00' : '#ff6a00');
-  mat.emissiveIntensity = gold ? 1.1 : 2.4;
-}
-
-function setBuilt(m, built) {
-  m.built = built;
-  m.owner = null;
-  m.solid.visible = built;
-  m.solid.scale.setScalar(1);
-  m.ghost.visible = !built;
-  if (!built) paintBlock(m, false);
-}
-
-function burst(at, material, count, push) {
+function burst(at, material, count) {
   for (let i = 0; i < count; i++) {
-    if (debris.length > 260) scene.remove(debris.shift().cube);
+    if (debris.length > 240) scene.remove(debris.shift().cube);
     const cube = mesh(cubeGeo, material, { parent: scene });
-    cube.position.copy(at).add(new THREE.Vector3(rand(-0.5, 0.5), rand(-0.4, 0.4), rand(-0.5, 0.5)));
-    const vel = new THREE.Vector3(rand(-4, 4), rand(1, 7), rand(-4, 4));
-    if (push) vel.add(push);
-    debris.push({ cube, vel, spin: rand(-8, 8), life: rand(1.8, 3) });
+    cube.position.copy(at).add(V(rand(-0.5, 0.5), rand(-0.4, 0.4), rand(-0.5, 0.5)));
+    debris.push({ cube, vel: V(rand(-4, 4), rand(1, 7), rand(-4, 4)), spin: rand(-8, 8), life: rand(1.6, 2.6) });
   }
 }
 
-// Smash blocks, collapse anything left unsupported, and re-plan the crew.
-function destroy(list, push) {
-  const queue = list.filter((m) => m.built);
-  if (!queue.length) return;
+function updateDebris(dt) {
+  for (let i = debris.length - 1; i >= 0; i--) {
+    const d = debris[i];
+    d.life -= dt;
+    d.vel.y -= 16 * dt;
+    d.cube.position.addScaledVector(d.vel, dt);
+    if (d.cube.position.y < 0.15) {
+      d.cube.position.y = 0.15;
+      d.vel.set(d.vel.x * 0.6, Math.abs(d.vel.y) * 0.35, d.vel.z * 0.6);
+    }
+    d.cube.rotation.x += d.spin * dt;
+    d.cube.scale.setScalar(Math.min(1, d.life * 2));
+    if (d.life <= 0) { scene.remove(d.cube); debris.splice(i, 1); }
+  }
+}
+
+// Apply damage; broken blocks fly apart and unsupported floors fall with them.
+function damage(list, amount) {
+  let broke = 0;
   let lowest = Infinity;
-  const remove = (m, shove) => {
-    burst(worldPos(m), m.gold ? cubeGold : cubeSteel, 9, shove);
-    emitSparks(worldPos(m), 25);
-    if (m.facade?.visible) burst(worldPos(m).setY(worldPos(m).y - 0.7), shardMat, 7, shove);
+  const remove = (m) => {
+    burst(worldPos(m), cubeMats[m.tier], 7);
+    emitSparks(worldPos(m), 20);
+    if (m.facade?.visible) burst(worldPos(m).setY(worldPos(m).y - 0.7), shardMat, 5);
     setBuilt(m, false);
     lowest = Math.min(lowest, m.index);
+    broke++;
   };
-  queue.forEach((m) => remove(m, push));
-
-  for (let f = 0; f < FLOORS - 1; f++) {
-    const columns = members.filter((m) => m.floor === f && m.type === 'column' && m.built);
-    const above = builtMembers().filter((m) => m.floor > f);
-    if (columns.length < 2 && above.length) {
-      above.forEach((m) => remove(m));
-      announce('TOTAL COLLAPSE!', '#ff4d5e');
-      break;
+  for (const m of list) {
+    if (!m.built) continue;
+    m.hp -= amount;
+    if (m.hp <= 0) remove(m);
+    else { paint(m, 1.5); emitSparks(worldPos(m), 12); }
+  }
+  if (broke) {
+    for (let f = 0; f < cfg.floors - 1; f++) {
+      const columns = members.filter((m) => m.floor === f && m.type === 'column' && m.built);
+      const above = builtMembers().filter((m) => m.floor > f);
+      if (columns.length < 2 && above.length) { above.forEach(remove); break; }
     }
-  }
-  for (const bot of bots) if (bot.job && bot.job.index > lowest) bot.drop();
-  sim.complete = false;
-  spire.visible = false;
-  sim.shake = Math.min(0.5, sim.shake + 0.22);
-  sound.smash();
-}
-
-function reinforce(m) {
-  if (m.gold) return;
-  paintBlock(m, true);
-  emitSparks(worldPos(m), 45);
-  sound.gold();
-  pick(bots).shout(pick(['SHINY!', 'TITANIUM!', 'NOW WE TALK!']));
-}
-
-// A click on gold strips the plating; a click on steel destroys it.
-function strike(m) {
-  if (m.gold) {
-    paintBlock(m, false);
-    burst(worldPos(m), cubeGold, 6);
+    for (const bot of bots) if (bot.job && bot.job.index > lowest) bot.drop();
+    spire.visible = false;
     sound.smash();
-  } else {
-    destroy([m]);
-    pick(bots).shout(pick(['HEY!!', 'WATCH OUT!', 'MY WELD!', 'WHO DID THAT?!']));
   }
+  sim.shake = Math.min(0.5, sim.shake + 0.2);
+  const playing = sim.mode === 'play' || sim.mode === 'inspect';
+  if (playing && game.peak >= 20 && builtMembers().length < game.peak * 0.4) endLevel(false, 'Tower Collapsed');
+  return broke;
 }
 
-/* ───────────────────────── Priority beacon ───────────────────────── */
+// The shield eats one tremor or one explosion.
+function shielded() {
+  if (!game.shield) return false;
+  game.shield = false;
+  shieldDome.visible = false;
+  announce('STASIS SHIELD HELD!', '#ff3df0');
+  sound.gold();
+  return true;
+}
+
+/* ───────────────────────── Priority marker ───────────────────────── */
 const beacon = new THREE.Group();
 const beaconMat = new THREE.MeshBasicMaterial({
   color: new THREE.Color('#ffd60a').multiplyScalar(1.8), transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
@@ -779,17 +1032,144 @@ beaconLight.position.y = 2;
 beacon.add(beaconLight);
 beacon.visible = false;
 scene.add(beacon);
-let rally = 0;
 
-function dropBeacon(point) {
-  beacon.position.set(point.x, 0, point.z);
+function markPriority(node) {
+  game.priority = node;
+  beacon.position.copy(node.group.position);
   beacon.visible = true;
-  rally = 3.5;
+}
+
+/* ───────────────────────── Resource nodes ───────────────────────── */
+const rockGeo = new THREE.IcosahedronGeometry(1, 0);
+const spikeGeo = new THREE.ConeGeometry(0.45, 2.2, 5);
+const gemGeo = new THREE.OctahedronGeometry(0.6);
+
+function makeNode(type, x, z) {
+  const ore = ORES[type];
+  const group = new THREE.Group();
+  if (type === 'iron') {
+    const rock = std('#5a3a2c', { metalness: 0.5, roughness: 0.7 });
+    const vein = std('#ff7a3c', { emissive: '#ff5a1f', emissiveIntensity: 1.2 });
+    for (const [px, py, pz, s] of [[0, 0.5, 0, 1], [1, 0.3, 0.3, 0.6], [-0.8, 0.3, -0.5, 0.7]]) {
+      mesh(rockGeo, rock, { x: px, y: py, z: pz, parent: group }).scale.setScalar(s);
+      mesh(rockGeo, vein, { x: px + 0.2, y: py + s * 0.8, z: pz, parent: group }).scale.setScalar(s * 0.28);
+    }
+  } else if (type === 'ti') {
+    const metal = std('#d9d2b0', { metalness: 1, roughness: 0.2, emissive: '#8a6a10', emissiveIntensity: 0.5 });
+    for (const [px, pz, s, tilt] of [[0, 0, 1.2, 0], [0.8, 0.3, 0.8, -0.4], [-0.8, 0.1, 0.9, 0.4], [0.1, -0.8, 0.7, 0.2]]) {
+      const spike = mesh(spikeGeo, metal, { x: px, y: s, z: pz, parent: group });
+      spike.scale.setScalar(s);
+      spike.rotation.z = tilt;
+    }
+  } else {
+    const gem = neon('#b15cff', 1.6, { transparent: true, opacity: 0.9 });
+    for (const [px, py, pz, s] of [[0, 1.4, 0, 1.3], [0.9, 0.7, 0.2, 0.7], [-0.9, 0.8, -0.2, 0.8]]) {
+      mesh(gemGeo, gem, { x: px, y: py, z: pz, parent: group }).scale.set(s * 0.7, s * 1.6, s * 0.7);
+    }
+  }
+  const pad = mesh(new THREE.RingGeometry(1.7, 1.95, 32), neon(ore.color, 1.2, { side: THREE.DoubleSide }), { y: 0.05, cast: false, parent: group });
+  pad.rotation.x = -Math.PI / 2;
+  const label = tag(ore.name, ore.color, 'tag zone');
+  label.position.y = 3.2;
+  group.add(label);
+  const hit = mesh(new THREE.SphereGeometry(2, 8, 8), hitMat, { y: 1, parent: group });
+  scene.add(group);
+  const node = { type, group, label, home: V(x, 0, z), locked: false };
+  hit.userData.node = node;
+  node.hit = hit;
+  return node;
+}
+
+const nodes = [
+  makeNode('iron', -15, 9), makeNode('iron', 9, 9),
+  makeNode('ti', -21, -3), makeNode('ti', 13, -9),
+  makeNode('crystal', -22, 11), makeNode('crystal', 15, 11),
+];
+
+/* ───────────────────────── Refinery ───────────────────────── */
+const refinery = new THREE.Group();
+refinery.position.copy(REFINERY);
+scene.add(refinery);
+const shell = std('#2b3648', { metalness: 0.85, roughness: 0.3 });
+mesh(new THREE.BoxGeometry(5, 2.4, 3.6), shell, { y: 1.2, parent: refinery });
+mesh(new THREE.BoxGeometry(5.3, 0.25, 3.9), std('#f2b705', { metalness: 0.5 }), { y: 2.5, parent: refinery });
+const furnaceMat = neon('#ff7a1a', 1);
+mesh(new THREE.BoxGeometry(1.8, 1.2, 0.1), furnaceMat, { y: 0.8, z: 1.82, cast: false, parent: refinery });
+for (const x of [-1.6, 1.6]) {
+  mesh(new THREE.CylinderGeometry(0.35, 0.5, 2.6, 16), shell, { x, y: 3.9, z: -0.8, parent: refinery });
+  mesh(new THREE.TorusGeometry(0.37, 0.07, 8, 24), neon('#ff9d2e', 1.6), { x, y: 5.2, z: -0.8, cast: false, parent: refinery }).rotation.x = Math.PI / 2;
+}
+const crucible = mesh(new THREE.OctahedronGeometry(0.4), neon('#ffd08a', 2), { y: 3.5, z: 0.6, cast: false, parent: refinery });
+const smeltLasers = [-2.3, 2.3].map((x) => strut(V(x, 2.6, 0.6), V(0, 3.5, 0.6), 0.045, neon('#ff5a2a', 3), refinery));
+const smoke = Array.from({ length: 14 }, (_, i) => {
+  const puff = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: '#9fb4cc', transparent: true, depthWrite: false }));
+  scene.add(puff);
+  return { puff, age: i / 14, x: i % 2 ? -1.6 : 1.6 };
+});
+const refineryLabel = tag('REFINERY', '#ff9d2e', 'tag zone');
+refineryLabel.position.y = 6.4;
+refinery.add(refineryLabel);
+const refineryHit = mesh(new THREE.BoxGeometry(5.4, 5, 4), hitMat, { y: 2.4, parent: refinery });
+refineryHit.userData.refinery = true;
+
+const canAfford = (tier) => game.cash >= TIERS[tier].price &&
+  Object.entries(TIERS[tier].cost).every(([k, v]) => game.ore[k] >= v);
+
+// Which tiers the next girders in the blueprint are short of, in build order.
+function shortages(lookahead = 14) {
+  const have = [...game.girders];
+  const short = [];
+  for (const m of members.filter((x) => inLevel(x) && !x.built && !x.owner).slice(0, lookahead)) {
+    if (have[m.tier] > 0) have[m.tier]--;
+    else short.push(m.tier);
+  }
+  return short;
+}
+
+function updateRefinery(dt) {
+  game.overclock = Math.max(0, game.overclock - dt);
+  game.overclockWait = Math.max(0, game.overclockWait - dt);
+  game.stun = Math.max(0, game.stun - dt);
+  if (!game.smelt && !game.stun) {
+    const tier = shortages().find(canAfford);
+    if (tier !== undefined) {
+      for (const [k, v] of Object.entries(TIERS[tier].cost)) game.ore[k] -= v;
+      game.cash -= TIERS[tier].price;
+      game.smelt = { tier, done: 0 };
+    }
+  }
+  if (game.smelt && !game.stun) {
+    const speed = (game.overclock > 0 ? 2 : 1) * (game.rally > 0 ? 2 : 1);
+    game.smelt.done += (dt * speed) / TIERS[game.smelt.tier].time;
+    if (game.smelt.done >= 1) {
+      game.girders[game.smelt.tier] += 2;
+      game.smelt = null;
+      sound.place();
+    }
+  }
+}
+
+function animateRefinery(dt) {
+  const busy = Boolean(game.smelt) && !game.stun && sim.mode === 'play';
+  smeltLasers.forEach((l) => { l.visible = busy; l.scale.x = l.scale.z = rand(0.6, 1.5); });
+  crucible.visible = busy;
+  crucible.rotation.y += dt * 4;
+  furnaceMat.color.set(game.stun ? '#ff1030' : '#ff7a1a').multiplyScalar(busy ? rand(1.6, 2.4) : 0.7);
+  for (const s of smoke) {
+    s.age = (s.age + dt * (busy ? 0.5 : 0.18)) % 1;
+    s.puff.position.set(REFINERY.x + s.x + s.age * 1.5, 5.3 + s.age * 4, REFINERY.z - 0.8);
+    s.puff.scale.setScalar(0.6 + s.age * 2.4);
+    s.puff.material.opacity = (1 - s.age) * (busy ? 0.4 : 0.14);
+  }
+}
+
+function overclock() {
+  if (game.overclockWait > 0 || game.cash < 60) return announce('REFINERY NOT READY', '#8fb0d8', 800);
+  game.cash -= 50;
+  game.overclock = 6;
+  game.overclockWait = 14;
+  announce('OVERCLOCK! SMELTING ×2', '#ff9d2e');
   sound.beacon();
-  bots.forEach((bot) => {
-    bot.rallied();
-    bot.shout(pick(['ON IT!', 'MOVE MOVE!', 'RUSH JOB!', 'COMING!']));
-  });
 }
 
 /* ───────────────────────── Worker bots ───────────────────────── */
@@ -797,68 +1177,21 @@ class Bot {
   constructor(role, index) {
     Object.assign(this, role);
     this.index = index;
-    this.state = 'toDepot';
-    this.timer = 0;
-    this.job = null;
-    this.target = new THREE.Vector3();
     this.group = new THREE.Group();
-    this.group.position.set(-6 + index * 2.2, 1, 9);
+    this.model = MODELS[role.model]();
+    this.group.add(this.model.body);
 
-    const chassis = std('#c9d4e6', { metalness: 0.9, roughness: 0.22 });
-    const dark = std('#232c3b', { metalness: 0.85, roughness: 0.3 });
-    const paint = std(role.color, { metalness: 0.6, roughness: 0.3, emissive: role.color, emissiveIntensity: 0.25 });
-    const glow = neon(role.color, role.id === 'INSPECTOR' ? 2.4 : 1.5);
-    const g = this.group;
-
-    // Chassis, neon visor strip and antenna.
-    mesh(new THREE.SphereGeometry(0.42, 32, 20), chassis, { parent: g }).scale.set(1, 0.78, 1.08);
-    mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.11, 32), dark, { y: -0.08, parent: g });
-    mesh(new THREE.SphereGeometry(0.24, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), paint, { y: 0.24, parent: g });
-    const visor = mesh(new THREE.TorusGeometry(0.43, 0.045, 10, 32, Math.PI * 0.72), glow, { y: 0.07, cast: false, parent: g });
-    visor.rotation.set(Math.PI / 2, 0, Math.PI * 0.14);
-    mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.4, 6), dark, { y: 0.6, z: -0.12, parent: g });
-
-    // Two ducted fans on stub arms.
-    this.rotors = [-1, 1].map((side) => {
-      mesh(new THREE.BoxGeometry(0.32, 0.07, 0.14), dark, { x: side * 0.48, parent: g });
-      const x = side * 0.82;
-      const duct = mesh(new THREE.TorusGeometry(0.27, 0.07, 12, 32), chassis, { x, parent: g });
-      duct.rotation.x = Math.PI / 2;
-      const trim = mesh(new THREE.TorusGeometry(0.27, 0.015, 8, 32), glow, { x, y: 0.075, cast: false, parent: g });
-      trim.rotation.x = Math.PI / 2;
-      const rotor = new THREE.Group();
-      rotor.position.x = x;
-      for (let i = 0; i < 3; i++) {
-        const blade = new THREE.Group();
-        blade.rotation.y = (i / 3) * Math.PI * 2;
-        mesh(new THREE.BoxGeometry(0.22, 0.015, 0.07), dark, { x: 0.11, parent: blade }).rotation.x = 0.35;
-        rotor.add(blade);
-      }
-      mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.1, 12), paint, { parent: rotor });
-      g.add(rotor);
-      return rotor;
-    });
-
-    // Thruster nozzle and flame.
-    mesh(new THREE.CylinderGeometry(0.2, 0.14, 0.18, 20), dark, { y: -0.36, parent: g });
-    this.thruster = mesh(new THREE.ConeGeometry(0.13, 0.55, 16, 1, true), neon(role.color, 2, {
-      transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-    }), { y: -0.72, cast: false, parent: g });
-    this.thruster.rotation.x = Math.PI;
-    this.beacon = mesh(new THREE.SphereGeometry(0.07, 16, 12), glow, { y: 0.82, z: -0.12, cast: false, parent: g });
-
-    this.laser = mesh(new THREE.CylinderGeometry(0.025, 0.025, 1, 8), neon(role.color, 4), { cast: false, parent: scene });
-    this.laser.visible = false;
-    this.light = new THREE.PointLight(role.color, 2, 5, 2);
+    this.pad = mesh(new THREE.CylinderGeometry(0.85, 0.6, 0.1, 24), neon(role.color, 1.2, { transparent: true, opacity: 0.5 }),
+      { y: -0.62, cast: false, parent: this.group });
+    this.light = new THREE.PointLight(role.color, 1.5, 5, 2);
     this.light.position.y = 0.9;
-    this.cargo = iBeam(2.4, rawSteel);
-    this.cargo.position.set(0, -0.15, 0.55);
-    this.cargo.visible = false;
+    this.cargo = iBeam(2.2, rawSteel.clone());
+    this.cargo.position.set(0, -0.1, 0.75);
+    this.sack = mesh(rockGeo, std('#888'), { y: 1.1, parent: this.group });
+    this.sack.scale.setScalar(0.28);
     const label = tag(role.id, role.color);
-    label.position.y = -1.25;
-    this.body = new THREE.Group();
-    this.body.add(...this.group.children);
-    this.group.add(this.body, this.light, this.cargo, label);
+    label.position.y = -1.05;
+    this.group.add(this.light, this.cargo, label);
     this.group.scale.setScalar(1.25);
 
     this.hit = new THREE.Mesh(new THREE.SphereGeometry(0.95, 8, 8), hitMat);
@@ -872,11 +1205,26 @@ class Bot {
     this.bubble.style.setProperty('--c', role.color);
     anchor.appendChild(this.bubble);
     const bubble = new CSS2DObject(anchor);
-    bubble.position.y = 1.2 + (index % 2) * 0.55;
+    bubble.position.y = 1.4 + (index % 2) * 0.55;
     this.group.add(bubble);
-    this.talk = 0;
-    scene.add(this.group);
 
+    this.laser = mesh(new THREE.CylinderGeometry(0.03, 0.03, 1, 8), neon(role.color, 4), { cast: false, parent: scene });
+    scene.add(this.group);
+    this.reset();
+  }
+
+  reset() {
+    this.state = 'idle';
+    this.job = null;
+    this.node = null;
+    this.ore = null;
+    this.timer = 0;
+    this.talk = 0;
+    this.moving = false;
+    this.target = new THREE.Vector3();
+    this.group.position.set(-6 + this.index * 2.2, this.ground, 8);
+    this.cargo.visible = this.sack.visible = this.laser.visible = false;
+    this.bubble.classList.remove('show');
   }
 
   shout(text) {
@@ -888,8 +1236,9 @@ class Bot {
   moveTo(point, dt) {
     const delta = point.clone().sub(this.group.position);
     const dist = delta.length();
-    if (dist < 0.1) return true;
-    const speed = this.speed * clamp(dist / 1.5, 0.3, 1);
+    if (dist < 0.15) return true;
+    this.moving = true;
+    const speed = this.speed * clamp(dist / 1.5, 0.35, 1);
     this.group.position.addScaledVector(delta.normalize(), Math.min(dist, speed * dt));
     this.face(point, dt);
     return false;
@@ -901,21 +1250,16 @@ class Bot {
     this.group.rotation.y += diff * Math.min(1, dt * 10);
   }
 
-  // A beacon interrupts the job without losing it.
-  rallied() {
-    if (this.state === 'welding') this.state = 'toSite';
-    else if (this.state !== 'toSite') this.state = 'toDepot';
-  }
-
+  // Abandon a weld; the girder goes back to the stack.
   drop() {
     if (this.job && !this.job.built) {
       this.job.owner = null;
       this.job.solid.visible = false;
+      game.girders[this.jobTier]++;
     }
     this.job = null;
     this.cargo.visible = false;
-    this.light.intensity = 2;
-    this.state = 'toDepot';
+    this.state = 'idle';
   }
 
   supported(job) {
@@ -924,139 +1268,165 @@ class Bot {
   }
 
   workPoint(job) {
-    const out = new THREE.Vector3(job.solid.position.x, 0, job.solid.position.z).normalize();
-    return worldPos(job).addScaledVector(out, 1.1);
+    const out = V(job.solid.position.x, 0, job.solid.position.z).normalize();
+    const p = worldPos(job).addScaledVector(out, 1.1);
+    p.y = Math.max(p.y, this.ground);
+    return p;
   }
 
-  update(realDt) {
-    if (this.talk > 0 && (this.talk -= realDt) <= 0) this.bubble.classList.remove('show');
-    const dt = realDt * (sim.drive ? 3 : 1);
-    const bob = Math.sin(sim.clock * 4 + this.index * 1.7) * 0.08;
-    this.beacon.scale.setScalar(1 + 0.3 * Math.sin(sim.clock * 6 + this.index));
-    this.thruster.scale.y = rand(0.7, 1.2) * (sim.drive || rally > 0 ? 2 : 1);
-    this.rotors.forEach((rotor, i) => { rotor.rotation.y += realDt * (sim.drive || rally > 0 ? 60 : 28) * (i ? -1 : 1); });
-    this.body.position.y = Math.sin(sim.clock * 2.6 + this.index * 1.3) * 0.07;
-    this.body.rotation.z = Math.sin(sim.clock * 1.9 + this.index) * 0.05;
-    this.laser.visible = false;
-
-    if (rally > 0) {
-      const a = (this.index / 4) * Math.PI * 2 + sim.clock * 2;
-      this.target.set(beacon.position.x + Math.cos(a) * 1.8, 1.4 + bob, beacon.position.z + Math.sin(a) * 1.8);
-      this.moveTo(this.target, dt * 3);
+  chooseTask() {
+    // Split Crew: Architect and Foreman feed the refinery, Builder and Inspector weld.
+    const miner = splitCrew && this.index < 2;
+    const next = members.find((m) => inLevel(m) && !m.built && !m.owner);
+    if (next && game.girders[next.tier] > 0 && !(miner && this.wantedOre())) {
+      game.girders[next.tier]--;
+      next.owner = this;
+      this.job = next;
+      this.jobTier = next.tier;
+      this.state = 'toDepot';
       return;
     }
+    if (splitCrew && !miner) return;
+    const type = this.wantedOre();
+    if (!type) return;
+    const sites = nodes.filter((n) => n.type === type && !n.locked);
+    const dist = (n) => n.group.position.distanceTo(this.group.position);
+    this.node = game.priority?.type === type ? game.priority : sites.sort((a, b) => dist(a) - dist(b))[0];
+    this.ore = type;
+    this.state = 'toNode';
+  }
 
-    switch (this.state) {
-      case 'toDepot':
-        this.target.set(DEPOT.x + 2.6 + (this.index % 2) * 1.6, 1.2 + bob, DEPOT.z - 4 + this.index * 2.6);
-        if (this.moveTo(this.target, dt)) this.state = 'waiting';
+  wantedOre() {
+    const incoming = { iron: 0, ti: 0, crystal: 0 };
+    for (const b of bots) if (b !== this && b.ore) incoming[b.ore] += ORES[b.ore].load;
+    const p = game.priority;
+    if (p && !p.locked && game.ore[p.type] + incoming[p.type] < 14) return p.type;
+    const need = { iron: 0, ti: 0, crystal: 0 };
+    for (const tier of shortages(24)) for (const [k, v] of Object.entries(TIERS[tier].cost)) need[k] += v / 2;
+    let best = null;
+    let most = 0;
+    for (const k of Object.keys(need)) {
+      const gap = (need[k] - game.ore[k] - incoming[k]) * ORES[k].mine;
+      if (gap > most && nodes.some((n) => n.type === k && !n.locked)) { best = k; most = gap; }
+    }
+    return best;
+  }
+
+  update(realDt, t) {
+    if (this.talk > 0 && (this.talk -= realDt) <= 0) this.bubble.classList.remove('show');
+    const boost = game.rally > 0 ? 2 : 1;
+    const dt = realDt * boost;
+    this.moving = false;
+    this.laser.visible = false;
+    const bob = Math.sin(t * 3 + this.index * 1.7) * 0.06;
+    let working = false;
+
+    if (sim.mode !== 'play') {
+      this.moveTo(this.target.set(-7 + this.index * 3.4, this.ground + bob, 8), dt);
+    } else switch (this.state) {
+      case 'idle':
+        this.chooseTask();
+        if (this.state === 'idle') this.moveTo(this.target.set(-7 + this.index * 3.4, this.ground + bob, 7), dt);
         break;
-      case 'waiting':
-        this.group.position.y = 1.2 + bob;
-        if (!this.job) {
-          this.job = members.find((m) => !m.built && !m.owner) ?? null;
-          if (this.job) this.job.owner = this;
+      case 'toNode':
+        if (this.moveTo(this.target.copy(this.node.group.position).add(V((this.index - 1.5) * 0.9, this.ground, 2)), dt)) {
+          this.timer = ORES[this.ore].mine;
+          this.state = 'mining';
         }
-        if (this.job) { this.timer = 0.25; this.state = 'loading'; }
+        break;
+      case 'mining': {
+        working = true;
+        const rock = this.node.group.position.clone().add(V(0, 1, 0));
+        this.face(rock, dt);
+        this.beamAt(rock);
+        emitSparks(rock, 1);
+        sound.zap();
+        if ((this.timer -= dt) <= 0) {
+          this.sack.material.color.set(ORES[this.ore].color);
+          this.sack.visible = true;
+          this.state = 'toRefinery';
+        }
+        break;
+      }
+      case 'toRefinery':
+        if (this.moveTo(this.target.set(REFINERY.x + (this.index - 1.5) * 1.1, this.ground, REFINERY.z + 3.4), dt)) {
+          game.ore[this.ore] += ORES[this.ore].load;
+          this.ore = null;
+          this.sack.visible = false;
+          this.state = 'idle';
+        }
+        break;
+      case 'toDepot':
+        if (this.moveTo(this.target.set(DEPOT.x + 2.2, this.ground, DEPOT.z - 1.5 + this.index), dt)) {
+          this.timer = 0.2;
+          this.state = 'loading';
+        }
         break;
       case 'loading':
-        this.timer -= dt;
-        if (this.timer <= 0) { this.cargo.visible = true; this.state = 'toSite'; }
+        if ((this.timer -= dt) <= 0) {
+          this.cargo.visible = true;
+          this.cargo.children.forEach((c) => c.material.color.set(TIERS[this.jobTier].color));
+          this.state = 'toSite';
+        }
         break;
       case 'toSite': {
         const goal = this.workPoint(this.job);
         const flat = Math.hypot(goal.x - this.group.position.x, goal.z - this.group.position.z);
-        if (flat > 4.5) goal.y += 1.5;
-        if (this.moveTo(goal, dt) && flat < 0.25) { this.timer = WELD_TIME; this.state = 'welding'; }
+        if (flat > 4.5) goal.y += 1.2;
+        if (this.moveTo(goal, dt) && flat < 0.3) { this.timer = WELD_TIME; this.state = 'welding'; }
         break;
       }
       case 'welding': {
         const joint = worldPos(this.job);
         this.face(joint, dt);
         if (!this.supported(this.job)) break;
-        this.timer -= dt;
+        working = true;
+        const scaffolded = game.scaffold > 0 && this.job.floor <= game.scaffold;
+        this.timer -= dt * (scaffolded ? 3 : 1);
         emitSparks(joint, 3);
-        const from = this.group.position.clone();
-        const beam = joint.clone().sub(from);
-        this.laser.visible = true;
-        this.laser.position.copy(from).addScaledVector(beam, 0.5);
-        this.laser.scale.set(rand(0.6, 1.6), beam.length(), rand(0.6, 1.6));
-        this.laser.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, beam.normalize());
+        this.beamAt(joint);
         sound.zap();
-        this.light.intensity = rand(8, 30);
         const k = clamp(1 - this.timer / WELD_TIME, 0.02, 1);
         const axis = this.job.type === 'column' ? 'y' : this.job.size[0] > 1 ? 'x' : 'z';
+        this.job.tier = this.jobTier;
+        paint(this.job, 3);
         this.job.solid.visible = true;
         this.job.solid.scale[axis] = k;
-        this.job.mat.emissiveIntensity = 3;
         this.cargo.visible = k < 0.5;
         if (this.timer <= 0) this.finish();
         break;
       }
     }
+
+    this.pad.visible = this.group.position.y > this.ground + 0.8;
+    this.light.intensity = working ? rand(6, 20) : 1.5;
+    this.model.animate(t + this.index, dt, { moving: this.moving, working });
+  }
+
+  beamAt(point) {
+    const from = this.group.position.clone();
+    const ray = point.clone().sub(from);
+    this.laser.visible = true;
+    this.laser.position.copy(from).addScaledVector(ray, 0.5);
+    this.laser.scale.set(rand(0.6, 1.6), ray.length(), rand(0.6, 1.6));
+    this.laser.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, ray.normalize());
   }
 
   finish() {
     setBuilt(this.job, true);
     this.job = null;
     this.cargo.visible = false;
-    this.light.intensity = 2;
-    this.state = 'toDepot';
+    this.state = 'idle';
+    game.peak = Math.max(game.peak, builtMembers().length);
     sound.place();
   }
 }
 
+let splitCrew = false;
 const bots = ROLES.map((role, i) => new Bot(role, i));
 
-/* ───────────────────────── Wrecking ball ───────────────────────── */
-const CABLE = 18;
-const rig = new THREE.Group(); // pivot of the pendulum
-const arm = new THREE.Group();
-mesh(new THREE.CylinderGeometry(0.07, 0.07, CABLE, 8), std('#9aa8bb'), { y: -CABLE / 2, parent: arm });
-const ball = mesh(new THREE.SphereGeometry(1.7, 32, 24), std('#2b303a', { metalness: 0.85, roughness: 0.3, emissive: '#3a0d05' }), { y: -CABLE, parent: arm });
-mesh(new THREE.TorusGeometry(1.72, 0.1, 8, 48), std('#ffd60a', { emissive: '#ffb000', emissiveIntensity: 2 }), { parent: ball });
-rig.add(arm);
-rig.visible = false;
-scene.add(rig);
-let swing = null;
-
-function launchBall() {
-  if (swing) return;
-  const top = Math.max(0, ...builtMembers().map((m) => m.floor));
-  rig.position.set(SITE.x, CABLE + clamp(top * FLOOR_H * 0.55, 1.8, 10), SITE.z);
-  rig.rotation.y = rand(-0.5, 0.5);
-  swing = { t: 0, hit: new Set() };
-  arm.rotation.z = -1.25;
-  rig.visible = true;
-  sound.whoosh();
-  announce('WRECKING BALL!', '#ff7a1a');
-  bots.forEach((b) => b.shout(pick(['INCOMING!', 'WATCH OUT!', 'DUCK!', 'NOT AGAIN!'])));
-}
-
-function updateBall(dt) {
-  if (!swing) return;
-  swing.t += dt;
-  arm.rotation.z = -1.25 * Math.cos(swing.t * Math.PI / 1.8);
-  rig.updateMatrixWorld(true);
-  const at = ball.getWorldPosition(new THREE.Vector3());
-  const hits = [];
-  for (const m of builtMembers()) {
-    if (swing.hit.has(m)) continue;
-    const box = new THREE.Box3().setFromCenterAndSize(worldPos(m), new THREE.Vector3(...m.size));
-    if (box.distanceToPoint(at) > 1.7) continue;
-    swing.hit.add(m);
-    if (m.gold) { paintBlock(m, false); burst(worldPos(m), cubeGold, 5); sound.gold(); }
-    else hits.push(m);
-  }
-  if (hits.length) {
-    destroy(hits, new THREE.Vector3(9, 2, 0).applyAxisAngle(THREE.Object3D.DEFAULT_UP, rig.rotation.y));
-    sim.shake = 0.5;
-  }
-  if (swing.t > 1.9) { swing = null; rig.visible = false; }
-}
-
 /* ───────────────────────── Tower crane ───────────────────────── */
-const MAST = 18.5;
+const MAST = 21;
 const crane = new THREE.Group();
 crane.position.set(SITE.x + 8.5, 0, SITE.z - 6.5);
 scene.add(crane);
@@ -1129,56 +1499,377 @@ function updateCrane(dt) {
   lamp.visible = Math.sin(sim.clock * 4) > 0;
 }
 
-/* ───────────────────────── Quake & overdrive ───────────────────────── */
-function startQuake() {
-  if (sim.quake > 0) return;
-  sim.quake = QUAKE_TIME;
-  sim.nextBreak = 0.8;
-  sound.rumble(QUAKE_TIME);
-  announce('MAGNITUDE 8!', '#ff4d5e');
-  bots.forEach((b) => b.shout(pick(['HOLD ON!', 'TOO RISKY!', 'BRACE!', 'RUN!'])));
+/* ───────────────────────── Defense turret & shield ───────────────────────── */
+const turret = new THREE.Group();
+turret.position.set(SITE.x - 6.5, 0, SITE.z + 7);
+scene.add(turret);
+mesh(new THREE.CylinderGeometry(0.5, 0.8, 1.6, 8), std('#38445a', { metalness: 0.9 }), { y: 0.8, parent: turret });
+mesh(new THREE.SphereGeometry(0.5, 20, 14), neon('#35ff9a', 1.4), { y: 1.8, cast: false, parent: turret });
+const zapBeam = mesh(new THREE.CylinderGeometry(0.11, 0.11, 1, 8), neon('#5dffb0', 4), { cast: false, parent: scene });
+zapBeam.visible = false;
+let zapTime = 0;
+
+const shieldDome = mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), neon('#ff3df0', 1.4, {
+  transparent: true, opacity: 0.13, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+}), { x: -5, cast: false, parent: scene });
+shieldDome.visible = false;
+
+/* ───────────────────────── Saboteur drones ───────────────────────── */
+const saboteurs = [];
+const hullMat = std('#5c0a12', { metalness: 0.8, emissive: '#ff1030', emissiveIntensity: 0.6 });
+const spikeMat = neon('#ff2a3c', 2.4);
+const thornGeo = new THREE.ConeGeometry(0.14, 0.7, 6);
+
+function spawnSaboteur() {
+  const group = new THREE.Group();
+  mesh(new THREE.IcosahedronGeometry(0.6, 0), hullMat, { parent: group });
+  for (const d of [V(1, 0, 0), V(-1, 0, 0), V(0, 1, 0), V(0, -1, 0), V(0, 0, 1), V(0, 0, -1)]) {
+    const thorn = mesh(thornGeo, spikeMat, { parent: group });
+    thorn.position.copy(d).multiplyScalar(0.8);
+    thorn.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, d);
+  }
+  const label = tag('⚠ CLICK!', '#ff5a6a', 'tag zone');
+  label.position.y = 1.5;
+  group.add(label);
+  const hit = mesh(new THREE.SphereGeometry(1.6, 8, 8), hitMat, { parent: group });
+  const angle = rand(0, Math.PI * 2);
+  group.position.set(Math.cos(angle) * 30 - 3, rand(9, 14), Math.sin(angle) * 22);
+  const columns = builtMembers().filter((m) => m.type === 'column' && m.floor < 2);
+  const column = columns.length && Math.random() < 0.6 ? pick(columns) : null;
+  const goal = column ? worldPos(column).add(V(column.solid.position.x, 0, column.solid.position.z).normalize().multiplyScalar(1.2))
+    : REFINERY.clone().add(V(0, 4, 2));
+  const drone = { group, label, column, goal, fuse: 2.5 };
+  hit.userData.saboteur = drone;
+  drone.hit = hit;
+  saboteurs.push(drone);
+  scene.add(group);
+  announce(`SABOTEUR INBOUND → ${column ? 'TOWER' : 'REFINERY'}`, '#ff4d5e', 1100);
+  sound.whoosh();
 }
 
-function updateQuake(dt) {
-  let power = 0;
-  if (sim.quake > 0) {
-    sim.quake -= dt;
-    power = Math.sin(clamp(1 - sim.quake / QUAKE_TIME, 0, 1) * Math.PI);
-    if ((sim.nextBreak -= dt) <= 0) {
-      sim.nextBreak = 0.45;
-      // Upper floors fail first. Titanium holds.
-      const weak = builtMembers().filter((m) => !m.gold).sort((a, b) => b.index - a.index).slice(0, 10);
-      destroy(weak.sort(() => Math.random() - 0.5).slice(0, 3));
+function removeSaboteur(drone) {
+  drone.group.remove(drone.label);
+  scene.remove(drone.group);
+  saboteurs.splice(saboteurs.indexOf(drone), 1);
+}
+
+function zap(drone) {
+  const from = turret.position.clone().add(V(0, 1.8, 0));
+  const ray = drone.group.position.clone().sub(from);
+  zapBeam.position.copy(from).addScaledVector(ray, 0.5);
+  zapBeam.scale.set(1, ray.length(), 1);
+  zapBeam.quaternion.setFromUnitVectors(THREE.Object3D.DEFAULT_UP, ray.normalize());
+  zapBeam.visible = true;
+  zapTime = 0.18;
+  emitSparks(drone.group.position, 70);
+  burst(drone.group.position, hullMat, 10);
+  removeSaboteur(drone);
+  game.cash += 20;
+  announce('ZAPPED! +$20', '#35ff9a', 700);
+  sound.zap();
+  sound.smash();
+}
+
+function detonate(drone) {
+  const at = drone.group.position.clone();
+  removeSaboteur(drone);
+  emitSparks(at, 120);
+  burst(at, hullMat, 14);
+  sound.smash();
+  if (shielded()) return;
+  if (drone.column) {
+    const near = builtMembers().filter((m) => worldPos(m).distanceTo(worldPos(drone.column)) < 2.2).slice(0, 3);
+    announce('TOWER BOMBED!', '#ff4d5e');
+    damage(near, 2);
+  } else {
+    game.stun = 5;
+    game.smelt = null;
+    game.cash -= 150;
+    game.girders = game.girders.map((g) => Math.floor(g / 2));
+    announce('REFINERY BOMBED! −$150', '#ff4d5e');
+  }
+}
+
+function updateSaboteurs(dt) {
+  for (const d of [...saboteurs]) {
+    d.group.rotation.y += dt * 4;
+    d.group.rotation.x += dt * 2;
+    const delta = d.goal.clone().sub(d.group.position);
+    if (delta.length() > 0.3) d.group.position.addScaledVector(delta.normalize(), Math.min(delta.length(), dt * 6));
+    else {
+      d.fuse -= dt;
+      d.group.scale.setScalar(1 + Math.abs(Math.sin(d.fuse * 9)) * 0.35);
+      if (d.fuse <= 0) detonate(d);
     }
   }
-  tower.rotation.z = Math.sin(sim.clock * 17) * 0.05 * power;
-  tower.rotation.x = Math.cos(sim.clock * 13) * 0.035 * power;
-  return power;
+  if ((zapTime -= dt) <= 0) zapBeam.visible = false;
 }
 
-const toolButtons = [...document.querySelectorAll('.hotbar button')];
-function selectTool(name) {
-  sim.tool = name;
-  toolButtons.forEach((b) => {
-    if (['beacon', 'reinforce'].includes(b.dataset.tool)) b.classList.toggle('active', b.dataset.tool === name);
-  });
+/* ───────────────────────── Supply crates ───────────────────────── */
+const crates = [];
+const crateMat = std('#2f8f6b', { metalness: 0.6, roughness: 0.4, emissive: '#1dffa8', emissiveIntensity: 0.25 });
+const chuteMat = std('#ffffff', { metalness: 0.1, roughness: 0.8, side: THREE.DoubleSide });
+
+function spawnCrate() {
+  const group = new THREE.Group();
+  mesh(new THREE.BoxGeometry(1.3, 1.1, 1.3), crateMat, { y: 0.55, parent: group });
+  mesh(new THREE.BoxGeometry(1.36, 0.18, 1.36), neon('#ffd60a', 1.4), { y: 0.55, cast: false, parent: group });
+  const chute = new THREE.Group();
+  mesh(new THREE.SphereGeometry(1.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.4), chuteMat, { y: 2.6, parent: chute });
+  for (const x of [-1, 1]) strut(V(x * 0.6, 1.1, 0), V(x * 1.3, 3.4, 0), 0.02, chuteMat, chute);
+  group.add(chute);
+  const hit = mesh(new THREE.SphereGeometry(1.8, 8, 8), hitMat, { y: 1.2, parent: group });
+  group.position.set(rand(-19, 11), 16, rand(4, 11));
+  const crate = { group, chute, hit, ground: 0 };
+  hit.userData.crate = crate;
+  crates.push(crate);
+  scene.add(group);
 }
 
-function useTool(name) {
-  if (name === 'beacon' || name === 'reinforce') selectTool(name);
-  if (name === 'ball') launchBall();
-  if (name === 'quake') startQuake();
-  if (name === 'drive') {
-    sim.drive = !sim.drive;
-    const button = toolButtons.find((b) => b.dataset.tool === 'drive');
-    button.classList.toggle('active', sim.drive);
-    button.setAttribute('aria-pressed', sim.drive);
-    announce(sim.drive ? 'OVERDRIVE ×3' : 'OVERDRIVE OFF', '#22e6ff');
-    if (sim.drive) { sound.beacon(); bots.forEach((b) => b.shout(pick(['TURBO!', 'FASTER!', 'WHEEE!', 'TOO FAST!']))); }
+function lootCrate(crate) {
+  const loot = pick([
+    ['+6 TITANIUM', () => { game.ore.ti += 6; }],
+    [cfg.floors > 4 ? '+3 CRYSTALS' : '+6 IRON', () => { if (cfg.floors > 4) game.ore.crystal += 3; else game.ore.iron += 6; }],
+    ['+$150', () => { game.cash += 150; }],
+  ]);
+  loot[1]();
+  announce(`SUPPLY DROP ${loot[0]}`, '#35ff9a', 900);
+  emitSparks(crate.group.position, 50);
+  scene.remove(crate.group);
+  crates.splice(crates.indexOf(crate), 1);
+  sound.gold();
+}
+
+function updateCrates(dt) {
+  for (const c of [...crates]) {
+    if (c.group.position.y > 0) {
+      c.group.position.y = Math.max(0, c.group.position.y - dt * 4);
+      c.group.rotation.y += dt;
+    } else {
+      c.chute.visible = false;
+      if ((c.ground += dt) > 7) { scene.remove(c.group); crates.splice(crates.indexOf(c), 1); }
+    }
   }
 }
 
-// Q drops the costliest effects on slower laptops.
+/* ───────────────────────── Wind & quakes ───────────────────────── */
+const gusts = Array.from({ length: 60 }, () => {
+  const line = mesh(new THREE.BoxGeometry(2.4, 0.03, 0.03), neon('#bfe6ff', 1, { transparent: true, opacity: 0.45 }), { cast: false, parent: scene });
+  line.position.set(rand(-28, 22), rand(1, 20), rand(-12, 14));
+  return line;
+});
+
+function startEvent(type) {
+  game.event = { type, warn: 3.5, left: type === 'quake' ? 4 : 6, tick: 0.5 };
+  announce(type === 'quake' ? '⚠ TREMOR INCOMING — SHIELD [R]!' : '⚠ WINDSTORM INCOMING — COAT [E]!', '#ff9d2e', 2500);
+  sound.beacon();
+}
+
+function updateEvent(dt) {
+  const e = game.event;
+  let power = 0;
+  if (e && e.warn > 0) {
+    if ((e.warn -= dt) <= 0) {
+      if (e.type === 'quake' && shielded()) game.event = null;
+      else {
+        sound.rumble(e.left);
+        if (e.type === 'wind') sound.whoosh();
+        announce(e.type === 'quake' ? 'EARTHQUAKE!' : 'WINDSTORM!', '#ff4d5e');
+      }
+    }
+  } else if (e) {
+    e.left -= dt;
+    power = e.type === 'quake' ? 1 : 0.45;
+    if ((e.tick -= dt) <= 0) {
+      e.tick = e.type === 'quake' ? 1.1 : 1.5;
+      // Nano-Alloy ignores wind and shrugs off half of all tremor hits.
+      let exposed = builtMembers().filter((m) => !(m.floor === 0 && m.type === 'column') && (e.type === 'wind' ? m.tier < 2 : m.tier < 2 || Math.random() < 0.5));
+      if (e.type === 'wind') exposed = exposed.sort((a, b) => b.floor - a.floor).slice(0, 8);
+      damage(exposed.sort(() => Math.random() - 0.5).slice(0, e.type === 'quake' ? 2 : 1), 1);
+    }
+    if (e.left <= 0) game.event = null;
+  }
+  const wind = e?.type === 'wind' && e.warn <= 0;
+  gusts.forEach((g) => {
+    g.visible = wind;
+    if (wind && (g.position.x += dt * 34) > 22) g.position.x = -28;
+  });
+  const sway = sim.mode === 'inspect' ? 0.7 : power;
+  tower.rotation.z = Math.sin(sim.clock * (wind ? 4 : 17)) * 0.045 * sway;
+  tower.rotation.x = Math.cos(sim.clock * 13) * 0.02 * sway;
+  return wind ? 0.15 : sway;
+}
+
+/* ───────────────────────── Ultimates ───────────────────────── */
+const ULTS = {
+  q: { bot: 0, cool: 30, name: 'HOLO-SCAFFOLD', use() {
+    const next = members.find((m) => inLevel(m) && !m.built);
+    game.scaffold = Math.min(cfg.floors - 1, (next?.floor ?? 0) + 1);
+    for (const m of members) if (inLevel(m) && !m.built && m.floor <= game.scaffold) emitSparks(worldPos(m), 8);
+    game.scaffoldTime = 12;
+  } },
+  w: { bot: 1, cool: 35, name: 'OVERTIME RALLY ×2', use() { game.rally = 10; } },
+  e: { bot: 2, cool: 26, name: 'INSTANT ALLOY COAT', use() {
+    const weak = builtMembers().filter((m) => m.tier === 0 || m.hp < TIERS[m.tier].hp)
+      .sort((a, b) => a.tier - b.tier || a.floor - b.floor).slice(0, 12);
+    if (!weak.length) return false;
+    for (const m of weak) { setTier(m, Math.max(1, m.tier)); emitSparks(worldPos(m), 16); }
+  } },
+  r: { bot: 3, cool: 28, name: 'STASIS SHIELD UP', use() {
+    if (game.shield) return false;
+    game.shield = true;
+    shieldDome.visible = true;
+    shieldDome.scale.set(17, cfg.floors * FLOOR_H + 5, 13);
+  } },
+};
+
+function useUlt(key) {
+  const ult = ULTS[key];
+  if (sim.mode !== 'play' && !(sim.mode === 'inspect' && (key === 'r' || key === 'e'))) return;
+  if (game.cooldown[key] > 0) return;
+  const bot = bots[ult.bot];
+  if (ult.use() === false) return bot.shout('NOT NEEDED!');
+  game.cooldown[key] = ult.cool;
+  bot.shout(pick(['ON IT!', 'WATCH THIS!', 'MY TURN!']));
+  announce(ult.name, bot.color, 1000);
+  sound.gold();
+}
+
+/* ───────────────────────── Levels, screens, progress ───────────────────────── */
+function load(key, fallback) {
+  try { return Number(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+}
+let unlocked = load('genesis-unlocked', 1);
+
+function showScreen({ title, text, rank, actions = [], levels = false }) {
+  $('#screen').hidden = false;
+  $('#screen-title').textContent = title;
+  $('#screen-text').textContent = text;
+  $('#screen-rank').hidden = !rank;
+  $('#screen-rank').textContent = rank ?? '';
+  $('#howto').hidden = !levels;
+  const list = $('#levels');
+  list.replaceChildren();
+  if (levels) LEVELS.forEach((l, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.disabled = i >= unlocked;
+    b.innerHTML = `Level ${i + 1}<br>${l.name}<small>${i >= unlocked ? '🔒 Locked' : `${l.floors} floors · ${l.time}s · $${l.cash}`}</small>`;
+    b.addEventListener('click', () => startLevel(i));
+    list.appendChild(b);
+  });
+  const box = $('#screen-actions');
+  box.replaceChildren();
+  for (const [label, fn] of actions) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', fn);
+    box.appendChild(b);
+  }
+}
+
+function clearSite() {
+  for (const d of [...saboteurs]) removeSaboteur(d);
+  for (const c of crates.splice(0)) scene.remove(c.group);
+  for (const d of debris.splice(0)) scene.remove(d.cube);
+  shieldDome.visible = beacon.visible = false;
+  tower.rotation.set(0, 0, 0);
+}
+
+function setupLevel(i) {
+  sim.level = i;
+  cfg = LEVELS[i];
+  clearSite();
+  game = freshGame();
+  bots.forEach((b) => b.reset());
+  members.forEach((m) => setBuilt(m, false));
+  spire.visible = false;
+  spire.position.y = cfg.floors * FLOOR_H + 1.5;
+  for (const n of nodes) {
+    // Harder levels push nodes outward; rarer ore moves furthest.
+    const push = n.type === 'iron' ? 0.55 + cfg.spread * 0.45 : cfg.spread;
+    n.group.position.set((n.home.x + 3) * push - 3, 0, n.home.z * push);
+  }
+  scene.fog.color.set(cfg.sky);
+}
+
+function startLevel(i) {
+  setupLevel(i);
+  sim.mode = 'play';
+  $('#screen').hidden = true;
+  announce(`LEVEL ${i + 1}: ${cfg.name.toUpperCase()}`, '#22e6ff', 2200);
+  bots[1].shout('BUILD IT!');
+  sound.beacon();
+}
+
+function showMenu() {
+  setupLevel(sim.level);
+  // A finished tower behind the title screen.
+  levelMembers().forEach((m) => setBuilt(m, true));
+  sim.mode = 'menu';
+  showScreen({ title: 'GENESIS-SITE', text: 'Farm ore. Forge alloy. Raise the tower before something knocks it down.', levels: true });
+}
+
+function endLevel(won, reason) {
+  if (sim.mode === 'won' || sim.mode === 'lost') return;
+  sim.mode = won ? 'won' : 'lost';
+  for (const d of [...saboteurs]) removeSaboteur(d);
+  game.event = null;
+  const i = sim.level;
+  const retry = ['Retry Level', () => startLevel(i)];
+  const menu = ['Level Select', showMenu];
+  if (won) {
+    const score = (game.time / cfg.time + game.cash / cfg.cash) / 2;
+    const rank = score > 0.5 ? 'S' : score > 0.3 ? 'A' : 'B';
+    unlocked = Math.max(unlocked, Math.min(LEVELS.length, i + 2));
+    try { localStorage.setItem('genesis-unlocked', unlocked); } catch { /* private window */ }
+    const next = i + 1 < LEVELS.length ? [['Next Level', () => startLevel(i + 1)]] : [];
+    showScreen({
+      title: i + 1 < LEVELS.length ? 'CONTRACT COMPLETE' : 'CAMPAIGN COMPLETE', rank,
+      text: `${cfg.name} certified with ${Math.ceil(game.time)}s and $${Math.round(game.cash)} to spare.`,
+      actions: [...next, retry, menu],
+    });
+    sound.gold();
+  } else {
+    showScreen({ title: 'CONTRACT FAILED', text: `${reason}. ${cfg.name} still needs a crew.`, actions: [retry, menu] });
+    sound.smash();
+  }
+}
+
+function startInspection() {
+  sim.mode = 'inspect';
+  game.inspect = 5;
+  game.struck = false;
+  game.event = null;
+  for (const d of [...saboteurs]) removeSaboteur(d);
+  spire.visible = true;
+  sound.rumble(5);
+}
+
+function updateInspection(dt) {
+  game.inspect -= dt;
+  const atRisk = !game.struck && !game.failed && !game.shield && builtMembers().some((m) => m.tier === 0);
+  announce(`FINAL STRESS INSPECTION ${Math.max(1, Math.ceil(game.inspect))}${atRisk ? ' · PRESS R OR E!' : ''}`, atRisk ? '#ffd60a' : '#22e6ff', 400);
+  if (!game.struck && !game.failed && game.inspect <= 2.5) {
+    game.struck = true;
+    // Plain steel is the weak link: coat it (E) or shield it (R).
+    const steel = builtMembers().filter((m) => m.tier === 0).sort(() => Math.random() - 0.5).slice(0, cfg.inspect);
+    if (steel.length && !shielded() && damage(steel, 1) && sim.mode === 'inspect') {
+      sim.mode = 'play';
+      game.failed = true;
+      announce('INSPECTION FAILED — REPAIR IT!', '#ff4d5e', 2200);
+      return;
+    }
+  }
+  if (game.inspect <= 0 && sim.mode === 'inspect') endLevel(true);
+}
+
+/* ───────────────────────── Input ───────────────────────── */
+const ultButtons = [...document.querySelectorAll('.hotbar button')];
+ultButtons.forEach((b) => b.addEventListener('click', () => useUlt(b.dataset.ult)));
+
+// P drops the costliest effects on slower laptops.
 let fast = false;
 function togglePerformance() {
   fast = !fast;
@@ -1191,26 +1882,36 @@ function togglePerformance() {
   announce(fast ? 'PERFORMANCE MODE' : 'CINEMATIC MODE', '#22e6ff');
 }
 
+function toggleSplit() {
+  splitCrew = !splitCrew;
+  $('#btn-split').textContent = splitCrew ? 'CREW: SPLIT' : 'CREW: AUTO';
+  $('#btn-split').setAttribute('aria-pressed', splitCrew);
+  announce(splitCrew ? '2 MINING · 2 BUILDING' : 'CREW ON AUTO', '#22e6ff', 1200);
+  sound.beacon();
+}
+
 function toggleMute() {
   const muted = sound.toggle();
   $('#btn-mute').textContent = muted ? '🔇' : '🔊';
   $('#btn-mute').setAttribute('aria-pressed', muted);
 }
 
-toolButtons.forEach((b) => b.addEventListener('click', () => useTool(b.dataset.tool)));
 $('#btn-mute').addEventListener('click', toggleMute);
+$('#btn-split').addEventListener('click', toggleSplit);
+$('#btn-menu').addEventListener('click', showMenu);
 addEventListener('keydown', (e) => {
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-  const name = { 1: 'beacon', 2: 'ball', 3: 'quake', 4: 'drive', r: 'reinforce' }[e.key.toLowerCase()];
-  if (name) useTool(name);
-  if (e.key.toLowerCase() === 'm') toggleMute();
-  if (e.key.toLowerCase() === 'q') togglePerformance();
+  const key = e.key.toLowerCase();
+  if (ULTS[key]) useUlt(key);
+  // Demo shortcut: Shift+U unlocks every level.
+  if (key === 'u' && e.shiftKey) { unlocked = LEVELS.length; if (sim.mode === 'menu') showMenu(); }
+  if (key === 't') toggleSplit();
+  if (key === 'm') toggleMute();
+  if (key === 'p') togglePerformance();
 });
 
-/* ───────────────────────── Pointer & raycasting ───────────────────────── */
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
-const ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const canvas = renderer.domElement;
 let hovering = false;
 let press = null;
@@ -1219,19 +1920,25 @@ function setPointer(e) {
   pointer.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
 }
 
+// Threats and loot win over scenery, so a drone in front of the tower is easy to hit.
 function pickTarget() {
   raycaster.setFromCamera(pointer, camera);
-  const targets = [...bots.map((b) => b.hit), ...builtMembers().flatMap((m) => (m.facade?.visible ? [m.hit, m.facadeHit] : [m.hit]))];
-  const hit = raycaster.intersectObjects(targets, false)[0];
-  if (hit) return hit.object.userData;
-  const point = raycaster.ray.intersectPlane(ground, new THREE.Vector3());
-  return point && Math.abs(point.x) < 40 && Math.abs(point.z) < 40 ? { point } : {};
+  const groups = [
+    saboteurs.map((d) => d.hit), crates.map((c) => c.hit),
+    [...bots.map((b) => b.hit), ...nodes.map((n) => n.hit), refineryHit],
+  ];
+  for (const targets of groups) {
+    const hit = raycaster.intersectObjects(targets, false)[0];
+    if (hit) return hit.object.userData;
+  }
+  return {};
 }
 
 function updateHover() {
-  const { bot, member } = hovering ? pickTarget() : {};
-  outline.selectedObjects = bot ? [bot.body] : member ? [member.solid] : [];
-  canvas.style.cursor = bot || member ? 'pointer' : 'crosshair';
+  const t = hovering && sim.mode !== 'menu' ? pickTarget() : {};
+  const object = t.saboteur?.group ?? t.crate?.group ?? t.node?.group ?? t.bot?.model.body ?? (t.refinery ? refinery : null);
+  outline.selectedObjects = object ? [object] : [];
+  canvas.style.cursor = object ? 'pointer' : 'grab';
 }
 
 canvas.addEventListener('pointermove', (e) => { setPointer(e); hovering = e.pointerType === 'mouse'; });
@@ -1241,132 +1948,155 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 canvas.addEventListener('pointerup', (e) => {
   // A drag orbits the camera; only a still click acts on the world.
-  if (!press || Math.hypot(e.clientX - press.x, e.clientY - press.y) > 7) return;
+  if (!press || Math.hypot(e.clientX - press.x, e.clientY - press.y) > 9) return;
   press = null;
+  if (sim.mode !== 'play') return;
   setPointer(e);
-  const { bot, member, point } = pickTarget();
-  if (bot) {
-    bot.shout(pick(['HEY!', 'BOOP!', 'I AM BUSY!', 'MORE STEEL!']));
-    bot.group.position.y += 1.2;
+  const { saboteur, crate, node, bot, refinery: foundry } = pickTarget();
+  if (saboteur) zap(saboteur);
+  else if (crate) lootCrate(crate);
+  else if (node) {
+    if (node.locked) return announce('CRYSTALS UNLOCK AT FLOOR 5', '#c77dff', 900);
+    markPriority(node);
+    bots.forEach((b) => { if (b.state === 'toNode') { b.ore = null; b.state = 'idle'; } });
+    announce(`PRIORITY: ${ORES[node.type].name}`, ORES[node.type].color, 900);
     sound.beacon();
-  } else if (member) {
-    if (e.shiftKey || sim.tool === 'reinforce') reinforce(member);
-    else strike(member);
-  } else if (point) {
-    dropBeacon(point);
-  }
+  } else if (foundry) overclock();
+  else if (bot) useUlt(bot.ult);
 });
 
-/* ───────────────────────── Crew banter ───────────────────────── */
-const ARGUMENTS = [
-  ['MORE STEEL!', 'TOO RISKY!'], ['SHIP IT!', 'CHECK IT!'], ['GO TALLER!', 'ABSOLUTELY NOT!'],
-  ['WELD FASTER!', 'WELD BETTER!'], ['MY DESIGN!', 'MY SITE!'], ['LOOKS FINE!', 'IT WOBBLES!'],
-];
-let reply = null;
-
-function banter(dt) {
-  if (reply && (reply.wait -= dt) <= 0) {
-    reply.bot.shout(reply.text);
-    reply = null;
+/* ───────────────────────── Main loop ───────────────────────── */
+function updateNodes() {
+  const next = members.find((m) => inLevel(m) && !m.built);
+  const open = cfg.floors > 4 && (next?.floor ?? cfg.floors) >= 3;
+  for (const n of nodes) {
+    if (n.type !== 'crystal') continue;
+    n.locked = !open;
+    n.group.visible = cfg.floors > 4;
+    n.group.scale.setScalar(open ? 1 : 0.55);
+    n.label.element.textContent = open ? ORES.crystal.name : '🔒 CRYSTAL';
   }
-  if ((sim.chatter -= dt) > 0 || sim.quake > 0 || rally > 0) return;
-  sim.chatter = rand(2.2, 3.5);
-  const [first, second] = [...bots].sort(() => Math.random() - 0.5);
-  const [claim, comeback] = pick(ARGUMENTS);
-  first.shout(sim.complete ? pick(['WE DID IT!', 'DO NOT TOUCH!']) : claim);
-  if (!sim.complete) reply = { bot: second, text: comeback, wait: 0.7 };
+  rings.forEach((ring, i) => {
+    const k = (sim.clock * 1.2 + i / 3) % 1;
+    ring.scale.setScalar(1 + k * 1.8);
+    ring.material.opacity = (1 - k) * 0.8;
+  });
 }
 
-/* ───────────────────────── Main loop ───────────────────────── */
+function updateThreats(dt) {
+  for (const type of ['saboteur', 'wind', 'quake', 'crate']) {
+    const every = type === 'crate' ? 22 : cfg[type];
+    if (!every || (game.next[type] -= dt) > 0) continue;
+    if ((type === 'wind' || type === 'quake') && game.event) { game.next[type] = 5; continue; }
+    game.next[type] = every * rand(0.85, 1.15);
+    if (type === 'saboteur') spawnSaboteur();
+    else if (type === 'crate') spawnCrate();
+    else startEvent(type);
+  }
+}
+
+function updatePlay(dt) {
+  game.time -= dt;
+  game.cash -= dt * 4; // crew wages
+  updateThreats(dt);
+  updateRefinery(dt);
+  updateSaboteurs(dt);
+  updateCrates(dt);
+  if (sim.mode !== 'play') return;
+  if (levelMembers().every((m) => m.built)) startInspection();
+  else if (game.time <= 0) endLevel(false, 'Out of Time');
+  else if (game.cash <= 0) endLevel(false, 'Bankrupt');
+}
+
 function update(dt) {
   sim.clock += dt;
-  if (rally > 0) {
-    rally -= dt;
-    rings.forEach((ring, i) => {
-      const k = (sim.clock * 1.2 + i / 3) % 1;
-      ring.scale.setScalar(0.3 + k * 3);
-      ring.material.opacity = (1 - k) * 0.8;
-    });
-    beacon.visible = rally > 0;
+  const active = sim.mode === 'play' || sim.mode === 'inspect';
+  if (active) {
+    for (const k in game.cooldown) game.cooldown[k] = Math.max(0, game.cooldown[k] - dt);
+    game.rally = Math.max(0, game.rally - dt);
+    if ((game.scaffoldTime = Math.max(0, (game.scaffoldTime ?? 0) - dt)) === 0) game.scaffold = 0;
   }
-
-  const power = updateQuake(dt);
-  updateBall(dt);
-  for (const bot of bots) bot.update(dt);
+  if (sim.mode === 'play') updatePlay(dt);
+  if (sim.mode === 'inspect') updateInspection(dt);
+  const power = updateEvent(active ? dt : 0);
+  for (const bot of bots) bot.update(dt, sim.clock);
+  updateNodes();
   updateCrane(dt);
   updateArchitecture(dt);
-  wireMat.opacity = 0.32 + Math.sin(sim.clock * 2.5) * 0.1;
-  mist.forEach((puff, i) => { puff.position.x += Math.sin(sim.clock * 0.2 + i) * dt * 0.4; });
-  banter(dt);
-
-  for (const m of members) {
-    if (!m.built || m.gold) continue;
-    const mat = m.mat;
-    mat.emissiveIntensity = Math.max(0.06, mat.emissiveIntensity - dt * 1.5);
-    mat.emissive.set(mat.emissiveIntensity > 0.1 ? '#ff6a00' : '#7fb4ff');
-  }
-
-  for (let i = debris.length - 1; i >= 0; i--) {
-    const d = debris[i];
-    d.life -= dt;
-    d.vel.y -= 16 * dt;
-    d.cube.position.addScaledVector(d.vel, dt);
-    if (d.cube.position.y < 0.15) {
-      d.cube.position.y = 0.15;
-      d.vel.set(d.vel.x * 0.6, Math.abs(d.vel.y) * 0.35, d.vel.z * 0.6);
-      d.spin *= 0.6;
-    }
-    d.cube.rotation.x += d.spin * dt;
-    d.cube.rotation.z += d.spin * dt * 0.7;
-    d.cube.scale.setScalar(Math.min(1, d.life * 2));
-    if (d.life <= 0) { scene.remove(d.cube); debris.splice(i, 1); }
-  }
+  animateRefinery(dt);
+  updateDebris(dt);
   updateSparks(dt);
-
-  const built = builtMembers();
-  if (built.length === members.length && !sim.complete) {
-    sim.complete = true;
-    spire.visible = true;
-    announce('TOWER COMPLETE! NOW SMASH IT', '#22e6ff');
-    sound.gold();
+  wireMat.opacity = game.scaffold ? 0.9 : 0.3 + Math.sin(sim.clock * 2.5) * 0.1;
+  mist.forEach((puff, i) => { puff.position.x += Math.sin(sim.clock * 0.2 + i) * dt * 0.4; });
+  for (const m of members) {
+    if (m.built && m.mat.emissiveIntensity > restGlow(m)) {
+      m.mat.emissiveIntensity = Math.max(restGlow(m), m.mat.emissiveIntensity - dt * 1.5);
+    }
   }
-  const goldCount = built.filter((m) => m.gold).length;
-  const goal = 5 + (built.length / members.length) * 35 + power * 60 + (swing ? 25 : 0) - goldCount * 0.4;
-  sim.stress += (clamp(goal, 0, 99) - sim.stress) * Math.min(1, dt * 3);
-
-  const progress = (built.length / members.length) * 100;
-  $('#out-build').textContent = `${Math.floor(progress)}%`;
-  $('#bar-build').style.width = `${progress}%`;
-  $('#out-stress').textContent = `${Math.round(sim.stress)}%`;
-  $('#bar-stress').style.width = `${sim.stress}%`;
-  $('#bar-stress').style.background = sim.stress > 65 ? '#ff4d5e' : sim.stress > 40 ? '#ffd60a' : '#3ddc97';
-  $('#out-gold').textContent = goldCount;
-  toolButtons.find((b) => b.dataset.tool === 'quake').disabled = sim.quake > 0;
-  toolButtons.find((b) => b.dataset.tool === 'ball').disabled = Boolean(swing);
   return power;
 }
 
-// Start with three floors up so there is something to smash right away.
-members.filter((m) => m.floor < 3).forEach((m) => setBuilt(m, true));
+const text = (id, value) => {
+  const el = $(id);
+  if (el.textContent !== String(value)) el.textContent = value;
+};
+
+function updateHud() {
+  const total = levelMembers().length;
+  const built = builtMembers().length;
+  const next = members.find((m) => inLevel(m) && !m.built);
+  const goal = 5 + (built / total) * 35 + (game.event && game.event.warn <= 0 ? 45 : 0) + (sim.mode === 'inspect' ? 50 : 0) + saboteurs.length * 8;
+  game.stress += (clamp(goal, 0, 99) - game.stress) * 0.05;
+
+  text('#out-level', `L${sim.level + 1} ${cfg.name.toUpperCase()}`);
+  text('#out-floor', next ? `Floor ${next.floor + 1}/${cfg.floors} · ${TIERS[next.tier].name}` : 'Topped out');
+  const t = Math.max(0, Math.ceil(game.time));
+  text('#out-time', `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`);
+  text('#out-cash', `$${Math.max(0, Math.round(game.cash))}`);
+  $('#out-time').classList.toggle('low', t < 30);
+  $('#out-cash').classList.toggle('low', game.cash < 300);
+  const progress = Math.floor((built / total) * 100);
+  text('#out-build', `${progress}%`);
+  $('#bar-build').style.width = `${progress}%`;
+  text('#out-stress', `${Math.round(game.stress)}%`);
+  $('#bar-stress').style.width = `${game.stress}%`;
+  $('#bar-stress').style.background = game.stress > 65 ? '#ff4d5e' : game.stress > 40 ? '#ffd60a' : '#3ddc97';
+  for (const k of ['iron', 'ti', 'crystal']) text(`#out-${k}`, game.ore[k]);
+  ['steel', 'rtitanium', 'nano'].forEach((k, i) => text(`#out-${k}`, game.girders[i]));
+  const s = game.smelt;
+  const status = game.stun > 0 ? 'Refinery damaged!' : s ? `Smelting ${TIERS[s.tier].name}${game.overclock > 0 ? ' ×2' : ''}` : 'Refinery idle';
+  text('#out-smelt', status);
+  $('#bar-smelt').style.width = `${s ? s.done * 100 : 0}%`;
+  refineryLabel.element.textContent = game.stun > 0 ? '⚠ REFINERY' : game.overclockWait > 0 ? 'REFINERY' : 'REFINERY · OVERCLOCK';
+  depotStack.forEach((beam, i) => { beam.visible = i < game.girders[0] + game.girders[1] + game.girders[2]; });
+
+  for (const b of ultButtons) {
+    const left = game.cooldown[b.dataset.ult];
+    b.disabled = left > 0;
+    const veil = b.querySelector('em');
+    veil.style.height = `${(left / ULTS[b.dataset.ult].cool) * 100}%`;
+    veil.textContent = left > 0 ? Math.ceil(left) : '';
+  }
+}
 
 const timer = new THREE.Clock();
 const jitter = new THREE.Vector3();
 renderer.setAnimationLoop(() => {
   const dt = Math.min(timer.getDelta(), 0.05);
   const power = update(dt);
+  updateHud();
   controls.update();
   updateHover();
   sim.shake = Math.max(0, sim.shake - dt * 1.4);
-  jitter.set(rand(-1, 1), rand(-1, 1), rand(-1, 1)).multiplyScalar(sim.shake + power * 0.55);
+  jitter.set(rand(-1, 1), rand(-1, 1), rand(-1, 1)).multiplyScalar(sim.shake + power * 0.4);
   camera.position.add(jitter);
   composer.render();
   labels.render(scene, camera);
   camera.position.sub(jitter);
 });
 
+showMenu();
 $('#boot').classList.add('done');
-announce('SMASH SOMETHING!');
-bots[1].shout('BUILD IT!');
 </script>
 </body>
 </html>
